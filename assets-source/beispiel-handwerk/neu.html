@@ -102,11 +102,13 @@ footer .wrap{display:flex;justify-content:space-between}
   .form{padding:24px}
   footer .wrap{flex-direction:column;gap:10px}
 }
+.logo i img,.note i img{width:100%;height:100%;display:block;border-radius:inherit}
+.fl{display:flex;align-items:center;gap:10px}.fl img{width:26px;height:26px}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
-  <a class="logo" href="#"><i>L</i><span><b>Lindauer</b><small>Schreinerei · Zell am Main</small></span></a>
+  <a class="logo" href="#"><i><img src="logo.svg" alt=""></i><span><b>Lindauer</b><small>Schreinerei · Zell am Main</small></span></a>
   <nav class="menu"><a>Küchen</a><a>Bäder</a><a>Einbaumöbel</a><a>Über uns</a><a>Kontakt</a></nav>
   <a class="call" id="call"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Anrufen<em>&nbsp;· Mo bis Fr 7 bis 17 Uhr</em></a>
 </div></header>
@@ -173,6 +175,6 @@ footer .wrap{display:flex;justify-content:space-between}
   </div>
 </div></section>
 
-<footer><div class="wrap"><span>Schreinerei Lindauer · Zell am Main</span><span>Impressum · Datenschutz</span></div></footer>
+<footer><div class="wrap"><span class="fl"><img src="logo.svg" alt="">Schreinerei Lindauer · Zell am Main</span><span>Impressum · Datenschutz</span></div></footer>
 </body>
 </html>

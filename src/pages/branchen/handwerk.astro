@@ -215,6 +215,29 @@ const tradeTabs = [
   },
 ];
 
+const why = [
+  {
+    chip: 'SEO',
+    title: 'Google versteht, was du machst',
+    text: 'SEO heißt: Google weiß genau, welche Arbeiten du anbietest und in welchen Orten. Wer dann „Schreiner Zell am Main“ sucht, landet bei dir und nicht beim Nachbarn.',
+  },
+  {
+    chip: 'GEO',
+    title: 'ChatGPT nennt deinen Namen',
+    text: 'Immer mehr Leute fragen eine KI, wenn sie einen Handwerker suchen. GEO sorgt dafür, dass deine Firma in der Antwort vorkommt.',
+  },
+  {
+    chip: 'Tempo',
+    title: 'Lädt sofort, auch mit schlechtem Netz',
+    text: 'Wer auf der Baustelle oder im Dorf drei Sekunden warten muss, ruft den Nächsten an. Meine Seiten sind in unter einer Sekunde da.',
+  },
+  {
+    chip: 'Ruhe',
+    title: 'Du kümmerst dich um dein Handwerk',
+    text: 'Technik, Updates, Sicherheit und Google-Profil übernehme ich. Bei dir kommen die Anfragen an.',
+  },
+];
+
 const steps = [
   {
     title: 'Erstgespräch',
@@ -282,17 +305,36 @@ const steps = [
               decoding="async"
               fetchpriority="high"
             />
-            <span class="hw-phone__status"><b>9:41</b><i></i></span>
+            <span class="hw-phone__status"
+              ><b>9:41</b><img
+                src="/assets/beispiel/ios-status.svg"
+                width="80"
+                height="14"
+                alt=""
+              /></span
+            >
             <span class="hw-phone__island"></span>
             <span class="hw-phone__shine"></span>
           </div>
           <span class="hw-note hw-note--a">
-            <i>L</i>
+            <img
+              class="hw-note__icon"
+              src="/assets/beispiel/lindauer-logo.svg"
+              width="64"
+              height="64"
+              alt=""
+            />
             <span><b>Neue Anfrage über die Website</b>Küche in Veitshöchheim, 2 Fotos</span>
             <small>jetzt</small>
           </span>
           <span class="hw-note hw-note--b">
-            <i>L</i>
+            <img
+              class="hw-note__icon"
+              src="/assets/beispiel/lindauer-logo.svg"
+              width="64"
+              height="64"
+              alt=""
+            />
             <span><b>Rückruf gewünscht</b>Einbauschrank, Zell am Main</span>
             <small>4 Min.</small>
           </span>
@@ -441,6 +483,64 @@ const steps = [
           <p>Große Bilder der eigenen Arbeit und die Google-Bewertung direkt im ersten Blick.</p>
         </li>
       </ul>
+    </div>
+  </section>
+
+  <!-- Warum mehr als schön ------------------------------------------------ -->
+  <section class="section section--paper">
+    <div class="content">
+      <h2 class="hw-h2" data-split>
+        Schön allein bringt keine Kunden.
+        <span class="h2-sub">Was eine gute Website im Hintergrund leistet</span>
+      </h2>
+      <p class="hw-why__lead" data-reveal>
+        Eine Website hat zwei Seiten. Die eine sieht dein Kunde. Die andere lesen Google und
+        ChatGPT, und die entscheidet, ob dich überhaupt jemand findet.
+      </p>
+      <div class="hw-why">
+        <div class="hw-why__visual" data-reveal="scale">
+          <span class="hw-why__tag">Das sieht dein Kunde</span>
+          <figure class="hw-why__front">
+            <img
+              src="/assets/beispiel/neu-handy-start-600.webp"
+              width="600"
+              height="985"
+              alt="Startseite der Beispiel-Schreinerei auf dem Handy"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <div class="hw-why__back on-dark">
+            <span class="hw-why__tag hw-why__tag--light">Das lesen Google und ChatGPT</span>
+            <div class="hw-why__result">
+              <img src="/assets/beispiel/lindauer-logo.svg" width="64" height="64" alt="" />
+              <div>
+                <b>Schreinerei Lindauer</b>
+                <span class="hw-why__stars">4,9 ★★★★★ (38 Bewertungen)</span>
+                <span>Küchen, Einbauschränke und Bäder · Zell am Main</span>
+              </div>
+            </div>
+            <p class="hw-why__ask">
+              Wer baut mir einen Einbauschrank in der Nähe von Zell am Main?
+            </p>
+            <p class="hw-why__answer">
+              Eine gute Adresse ist die <b>Schreinerei Lindauer</b>. Sie fertigt Einbauschränke nach
+              Maß, hat 4,9 Sterne bei Google und ist per Telefon direkt erreichbar.
+            </p>
+          </div>
+        </div>
+        <ul class="hw-why__list" role="list" data-reveal-group>
+          {
+            why.map((w) => (
+              <li>
+                <span class="hw-why__chip">{w.chip}</span>
+                <h3>{w.title}</h3>
+                <p>{w.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -880,15 +980,9 @@ const steps = [
     color: #1d1b16;
     font: 600 0.8rem/1 var(--font-body);
   }
-  .hw-phone__status i {
-    inline-size: 2.6rem;
-    block-size: 0.7rem;
-    border-radius: 0.25rem;
-    background:
-      linear-gradient(90deg, #1d1b16 0 70%, transparent 70%) right / 1.4rem 100% no-repeat,
-      radial-gradient(circle at 20% 60%, #1d1b16 0 2px, transparent 2.5px),
-      radial-gradient(circle at 45% 60%, #1d1b16 0 2px, transparent 2.5px);
-    opacity: 0.85;
+  .hw-phone__status img {
+    inline-size: 4.1rem;
+    block-size: auto;
   }
   .hw-phone__island {
     position: absolute;
@@ -923,18 +1017,10 @@ const steps = [
     font: 0.78rem/1.35 var(--font-body);
     box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.6);
   }
-  .hw-note i {
-    display: grid;
-    place-items: center;
+  .hw-note__icon {
     inline-size: 2.1rem;
     block-size: 2.1rem;
-    border-radius: 0.6rem;
-    background: #2f4a3a;
-    color: #f5f0e8;
-    font:
-      700 1rem/1 Georgia,
-      serif;
-    font-style: normal;
+    border-radius: 0.55rem;
   }
   .hw-note b {
     display: block;
@@ -1288,6 +1374,143 @@ const steps = [
     inset-inline-end: 1rem;
     background: rgba(255, 255, 255, 0.85);
     color: #111;
+  }
+  .hw-why__lead {
+    max-inline-size: 42rem;
+    margin: 0 0 clamp(2rem, 4vw, 3rem);
+    font-size: var(--fs-lead, 1.15rem);
+    color: var(--text-muted);
+  }
+  .hw-why {
+    display: grid;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .hw-why__visual {
+    position: relative;
+    max-inline-size: 30rem;
+    padding-block-end: 9rem;
+  }
+  .hw-why__front {
+    position: relative;
+    margin: 0;
+    inline-size: 78%;
+    border-radius: 1.75rem;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -30px rgba(29, 27, 22, 0.45);
+  }
+  .hw-why__front img {
+    display: block;
+    inline-size: 100%;
+    block-size: 22rem;
+    object-fit: cover;
+    object-position: top;
+  }
+  .hw-why__tag {
+    display: inline-block;
+    margin-block-end: 0.9rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #1d1b16;
+    font: 600 0.78rem/1.2 var(--font-body);
+  }
+  .hw-why__tag--light {
+    margin-block-end: 1rem;
+    background: rgba(255, 255, 255, 0.12);
+    color: #f5f0e8;
+  }
+  .hw-why__back {
+    position: absolute;
+    inset-inline-end: 0;
+    inset-block-end: 0;
+    inline-size: 80%;
+    padding: 1.4rem;
+    border-radius: 1.75rem;
+    background: #2a2722;
+    color: #f5f0e8;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.6);
+  }
+  .hw-why__result {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    padding: 0.9rem;
+    border-radius: 1.1rem;
+    background: #fff;
+    color: #1d1b16;
+  }
+  .hw-why__result img {
+    flex: none;
+    inline-size: 2.4rem;
+    block-size: 2.4rem;
+    border-radius: 0.6rem;
+  }
+  .hw-why__result b,
+  .hw-why__result span {
+    display: block;
+  }
+  .hw-why__result span {
+    color: #5c574d;
+    font-size: 0.78rem;
+  }
+  .hw-why__result .hw-why__stars {
+    color: #b06d00;
+  }
+  .hw-why__ask {
+    margin: 0.9rem 0 0 auto;
+    max-inline-size: 85%;
+    padding: 0.6rem 0.9rem;
+    border-radius: 1.1rem 1.1rem 0.3rem 1.1rem;
+    background: #2f4a3a;
+    color: #f5f0e8;
+  }
+  .hw-why__answer {
+    margin: 0.6rem 0 0;
+    max-inline-size: 92%;
+    padding: 0.6rem 0.9rem;
+    border-radius: 1.1rem 1.1rem 1.1rem 0.3rem;
+    background: rgba(255, 255, 255, 0.1);
+  }
+  .hw-why__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 1rem;
+  }
+  .hw-why__list li {
+    padding: 1.4rem 1.5rem;
+    border-radius: 1.25rem;
+    background: color-mix(in srgb, currentColor 6%, transparent);
+  }
+  .hw-why__chip {
+    display: inline-block;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background: #2f4a3a;
+    color: #f5f0e8;
+    font: 700 0.72rem/1.2 var(--font-body);
+    letter-spacing: 0.04em;
+  }
+  .hw-why__list h3 {
+    margin-block-start: 0.6rem;
+    font-size: 1.2rem;
+  }
+  .hw-why__list p {
+    margin-block-start: 0.35rem;
+    color: var(--text-muted);
+    font-size: var(--fs-small);
+  }
+  @media (min-width: 60rem) {
+    .hw-why {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    }
+    .hw-why__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
   .hw-ba__notes {
     margin: clamp(2rem, 4vw, 3rem) 0 0;
