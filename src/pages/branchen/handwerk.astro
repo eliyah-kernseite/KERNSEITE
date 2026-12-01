@@ -50,94 +50,95 @@ const trades = [
 const journey = [
   {
     title: 'Die Suche',
-    text: 'Jemand tippt „Elektriker Würzburg“ oder „Dach undicht was tun“ ins Handy. Ohne eigene Website mit klaren Leistungsseiten taucht dein Betrieb hier kaum auf.',
+    img: {
+      src: '/assets/beispiel/suche-600.webp',
+      h: 954,
+      alt: 'Suchergebnis auf dem Handy: die Beispiel-Schreinerei steht mit 4,9 Sternen ganz oben',
+    },
+    text: 'Jemand tippt „Schreiner Zell am Main“ oder „Dach undicht was tun“ ins Handy. Wer oben steht und gute Bewertungen hat, bekommt den Klick. Ohne eigene Website mit klaren Leistungsseiten taucht dein Betrieb hier kaum auf.',
   },
   {
     title: 'Der erste Blick',
+    img: {
+      src: '/assets/beispiel/neu-handy-start-600.webp',
+      h: 985,
+      alt: 'Startseite der Beispiel-Schreinerei auf dem Handy mit Küchenfoto und Anrufknopf',
+    },
     text: 'Wenige Sekunden entscheiden, ob jemand bleibt. Lädt die Seite langsam oder wirkt sie veraltet, ist er schon beim nächsten Betrieb.',
   },
   {
     title: 'Die Prüfung',
+    img: {
+      src: '/assets/beispiel/neu-handy-bewertungen-600.webp',
+      h: 1465,
+      alt: 'Bewertungen von Kunden auf der Beispiel-Website',
+    },
     text: 'Echte Fotos, Bewertungen, das Einsatzgebiet und ein Gesicht zum Namen. Hier entsteht das Vertrauen, das am Ende den Ausschlag gibt.',
   },
   {
     title: 'Der Anruf',
+    img: {
+      src: '/assets/beispiel/sperrbildschirm-600.webp',
+      h: 937,
+      alt: 'Sperrbildschirm mit Benachrichtigungen über neue Anfragen und einen Rückrufwunsch',
+    },
     text: 'Ein Tipp auf die Nummer oder ein kurzes Formular mit Foto vom Schaden. Je leichter dieser Schritt ist, desto mehr Anfragen kommen bei dir an.',
   },
 ];
 
-type Icon =
-  'phone' | 'pages' | 'pin' | 'camera' | 'star' | 'form' | 'team' | 'bolt' | 'alarm' | 'shield';
-const checklist: { icon: Icon; title: string; text: string }[] = [
+const checklist: { title: string; text: string; img?: { src: string; h: number } }[] = [
   {
-    icon: 'phone',
     title: 'Telefonnummer zum Antippen',
+    img: { src: '/assets/beispiel/neu-handy-start-600.webp', h: 985 },
     text: 'Auf dem Handy ganz oben und auf jeder Seite. Wer einen Wasserschaden hat, will anrufen und nicht lange suchen.',
   },
   {
-    icon: 'pages',
     title: 'Eine Seite je Leistung',
+    img: { src: '/assets/beispiel/neu-handy-leistungen-600.webp', h: 1140 },
     text: 'Badsanierung, Heizungstausch, Dachfenster: Jede wichtige Leistung bekommt eine eigene Seite. So findet Google dich auch für genau diese Suche.',
   },
   {
-    icon: 'pin',
     title: 'Dein Einsatzgebiet',
+    img: { src: '/assets/beispiel/neu-handy-gebiet-600.webp', h: 786 },
     text: 'Orte und Landkreise klar benennen. Dann weiß der Kunde aus Karlstadt sofort, dass du auch zu ihm kommst.',
   },
   {
-    icon: 'camera',
     title: 'Echte Fotos von der Baustelle',
     text: 'Bilder von deinen Arbeiten und deinem Team wirken stärker als jedes Stockfoto. Vorher und nachher zeigt am deutlichsten, was du kannst.',
   },
   {
-    icon: 'star',
     title: 'Bewertungen und Stimmen',
+    img: { src: '/assets/beispiel/neu-handy-bewertungen-600.webp', h: 1465 },
     text: 'Ehrliche Rückmeldungen zufriedener Kunden und ein gepflegtes Google-Profil überzeugen Leute, die dich noch nicht kennen.',
   },
   {
-    icon: 'form',
     title: 'Anfrage mit Foto',
+    img: { src: '/assets/beispiel/neu-handy-anfrage-600.webp', h: 797 },
     text: 'Art des Auftrags, Ort, Wunschtermin und ein Bild vom Problem. So weißt du vor dem Rückruf, ob der Auftrag zu dir passt.',
   },
   {
-    icon: 'team',
     title: 'Ein Bereich für Bewerber',
     text: 'Offene Stellen, Einblicke ins Team und eine Bewerbung in zwei Minuten, auch ohne Anschreiben. Fachkräfte schauen sich deine Website an, bevor sie sich melden.',
   },
   {
-    icon: 'bolt',
     title: 'Schnell auf dem Handy',
     text: 'Viele suchen unterwegs nach einem Handwerker. Deine Seite lädt dort sofort und lässt sich bequem mit dem Daumen bedienen.',
   },
   {
-    icon: 'alarm',
     title: 'Notdienst gut sichtbar',
     text: 'Wenn du einen Notdienst anbietest, gehört er nach oben: mit Zeiten, Einsatzgebiet und direkter Nummer.',
   },
   {
-    icon: 'shield',
     title: 'Rechtlich sauber',
     text: 'Vollständiges Impressum, eine ehrliche Datenschutzerklärung und Formulare, die nur abfragen, was du wirklich brauchst.',
   },
 ];
 
-const iconPaths: Record<Icon, string> = {
-  phone:
-    'M6.6 3h3l1.6 4.2-2 1.3a11 11 0 0 0 6.3 6.3l1.3-2 4.2 1.6v3a2 2 0 0 1-2 2A17 17 0 0 1 4.6 5a2 2 0 0 1 2-2Z',
-  pages: 'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6',
-  pin: 'M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12ZM12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z',
-  camera: 'M3 8h4l2-3h6l2 3h4v12H3zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z',
-  star: 'm12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9Z',
-  form: 'M4 4h16v16H4zM8 9h8M8 13h8M8 17h4',
-  team: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14a6.5 6.5 0 0 1 3.5 6',
-  bolt: 'M13 2 4 14h7l-1 8 9-12h-7Z',
-  alarm: 'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM12 9v4l2.5 2.5M5 3 2 6M19 3l3 3',
-  shield: 'M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6ZM8.5 12l2.5 2.5 4.5-5',
-};
-
 const tradeTabs = [
   {
     id: 'elektriker',
+    photo: 'gewerk-elektriker',
+    photoAlt: 'Elektriker mit Helm arbeitet an einem Verteilerkasten',
     label: 'Elektriker',
     lead: 'Kunden suchen oft mit einem konkreten Anliegen: Die Sicherung fliegt raus, eine Wallbox soll in die Garage oder das Haus bekommt Smart Home.',
     points: [
@@ -149,6 +150,8 @@ const tradeTabs = [
   },
   {
     id: 'shk',
+    photo: 'gewerk-shk',
+    photoAlt: 'Helles Badezimmer mit freistehender Wanne',
     label: 'Sanitär und Heizung',
     lead: 'Heizungstausch und Badsanierung sind große Entscheidungen. Kunden wollen vorher verstehen, was auf sie zukommt und was es ungefähr kostet.',
     points: [
@@ -160,6 +163,8 @@ const tradeTabs = [
   },
   {
     id: 'dach',
+    photo: 'gewerk-dach',
+    photoAlt: 'Modernes Einfamilienhaus mit Holzfassade und Flachdach',
     label: 'Dachdecker',
     lead: 'Nach einem Sturm zählt jede Stunde. Bei einer Dachsanierung zählt dagegen das Vertrauen, das über Wochen tragen muss.',
     points: [
@@ -171,6 +176,8 @@ const tradeTabs = [
   },
   {
     id: 'schreiner',
+    photo: 'gewerk-schreiner',
+    photoAlt: 'Schreiner zeichnet einen Plan auf Papier',
     label: 'Schreiner',
     lead: 'Maßarbeit verkauft sich über Bilder. Eine starke Galerie ist hier dein wichtigstes Werkzeug, gleich nach dem Hobel.',
     points: [
@@ -182,6 +189,8 @@ const tradeTabs = [
   },
   {
     id: 'maler',
+    photo: 'gewerk-maler',
+    photoAlt: 'Frisch gestrichenes Arbeitszimmer mit grüner Wand',
     label: 'Maler und Fliesenleger',
     lead: 'Farbe und Fliese sind Geschmackssache. Kunden wollen sehen, wie fertige Räume bei anderen aussehen, bevor sie dich anrufen.',
     points: [
@@ -193,6 +202,8 @@ const tradeTabs = [
   },
   {
     id: 'galabau',
+    photo: 'gewerk-galabau',
+    photoAlt: 'Gartenschaufel in frischer Erde mit Pflanzen',
     label: 'Garten und Landschaftsbau',
     lead: 'Gärten verändern sich mit den Jahreszeiten. Deine Website darf das zeigen und Kunden sagen, wann sie am besten anfragen.',
     points: [
@@ -258,38 +269,37 @@ const steps = [
 
       <figure class="hw-phone-wrap" data-reveal="scale">
         <div class="hw-phone" aria-hidden="true" data-tilt>
+          <span class="hw-phone__key hw-phone__key--a"></span>
+          <span class="hw-phone__key hw-phone__key--b"></span>
+          <span class="hw-phone__key hw-phone__key--c"></span>
           <div class="hw-phone__screen">
-            <div class="hw-site__bar">
-              <span class="hw-site__logo">Holzwerk Beispiel</span>
-              <span class="hw-site__burger"></span>
-            </div>
-            <div class="hw-site__hero">
-              <span class="hw-site__kicker">Schreinerei · Raum Würzburg</span>
-              <span class="hw-site__h">Möbel nach Maß, sauber eingebaut.</span>
-              <span class="hw-site__btns">
-                <span class="hw-site__btn hw-site__btn--call">Jetzt anrufen</span>
-                <span class="hw-site__btn">Anfrage mit Foto</span>
-              </span>
-            </div>
-            <span class="hw-site__stars">★★★★★ <small>Kundenstimmen</small></span>
-            <span class="hw-site__tiles">
-              <span></span><span></span><span></span><span></span>
-            </span>
+            <img
+              class="hw-phone__site"
+              src="/assets/beispiel/neu-handy-600.webp"
+              width="600"
+              height="4615"
+              alt=""
+              decoding="async"
+              fetchpriority="high"
+            />
+            <span class="hw-phone__status"><b>9:41</b><i></i></span>
+            <span class="hw-phone__island"></span>
+            <span class="hw-phone__shine"></span>
           </div>
-          <span class="hw-toast hw-toast--a">
-            <b>Neue Anfrage</b>
-            <span>Einbauschrank in Veitshöchheim, 2 Fotos</span>
+          <span class="hw-note hw-note--a">
+            <i>L</i>
+            <span><b>Neue Anfrage über die Website</b>Küche in Veitshöchheim, 2 Fotos</span>
+            <small>jetzt</small>
           </span>
-          <span class="hw-toast hw-toast--b">
-            <b>Rückruf gewünscht</b>
-            <span>Treppe sanieren in Zell am Main</span>
-          </span>
-          <span class="hw-toast hw-toast--c">
-            <b>Neue Bewerbung</b>
-            <span>Geselle, ab sofort</span>
+          <span class="hw-note hw-note--b">
+            <i>L</i>
+            <span><b>Rückruf gewünscht</b>Einbauschrank, Zell am Main</span>
+            <small>4 Min.</small>
           </span>
         </div>
-        <figcaption class="hw-phone__caption">Beispielhafte Darstellung</figcaption>
+        <figcaption class="hw-phone__caption">
+          Beispiel: Website einer erfundenen Schreinerei
+        </figcaption>
       </figure>
     </div>
   </header>
@@ -297,28 +307,33 @@ const steps = [
   <Marquee items={trades} />
 
   <!-- Weg des Kunden ------------------------------------------------------ -->
-  <section class="section section--cream hw-journey" data-progress-host>
+  <section class="section section--cream">
     <div class="content">
       <h2 class="hw-h2" data-split>
         Vom Suchen zum Anruf.
         <span class="h2-sub">So entscheidet ein Kunde, welchen Handwerker er beauftragt</span>
       </h2>
-      <div class="hw-journey__track">
-        <span class="hw-journey__line" aria-hidden="true"
-          ><span class="hw-journey__fill" data-progress></span></span
-        >
-        <ol class="hw-journey__list" role="list" data-reveal-group>
-          {
-            journey.map((j) => (
-              <li class="hw-journey__item">
-                <span class="hw-journey__dot" aria-hidden="true" />
-                <h3>{j.title}</h3>
-                <p>{j.text}</p>
-              </li>
-            ))
-          }
-        </ol>
-      </div>
+      <ol class="hw-journey" role="list" data-reveal-group>
+        {
+          journey.map((j) => (
+            <li class="hw-journey__item">
+              <div class="hw-journey__media">
+                <img
+                  src={j.img.src}
+                  width="600"
+                  height={j.img.h}
+                  alt={j.img.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <h3>{j.title}</h3>
+              <p>{j.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="hw-hint">Alle Bilder zeigen eine erfundene Beispiel-Schreinerei.</p>
     </div>
   </section>
 
@@ -338,19 +353,27 @@ const steps = [
       <ul class="hw-check" role="list" data-reveal-group>
         {
           checklist.map((item) => (
-            <li class="hw-check__item" data-spotlight>
-              <svg
-                class="hw-icon"
-                viewBox="0 0 24 24"
-                width="32"
-                height="32"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <path d={iconPaths[item.icon]} pathLength="1" />
-              </svg>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
+            <li class:list={['hw-check__item', { 'hw-check__item--img': !!item.img }]}>
+              {item.img ? (
+                <div class="hw-check__media">
+                  <img
+                    src={item.img.src}
+                    width="600"
+                    height={item.img.h}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              ) : (
+                <span class="hw-check__badge" aria-hidden="true">
+                  ✓
+                </span>
+              )}
+              <div class="hw-check__text">
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </div>
             </li>
           ))
         }
@@ -359,64 +382,65 @@ const steps = [
   </section>
 
   <!-- Vorher / Nachher -------------------------------------------------- -->
-  <section class="section section--surface hw-ba-sec">
+  <section class="section section--surface">
     <div class="content">
       <h2 class="hw-h2" data-split>
         Vorher. Nachher.
-        <span class="h2-sub">Was eine neue Handwerker-Website verändert</span>
+        <span class="h2-sub">Dieselbe Schreinerei, zwei Websites</span>
       </h2>
-      <div class="hw-ba" data-hw-ba>
-        <div class="hw-ba__pane hw-ba__pane--old" aria-hidden="true">
-          <span class="hw-old__bar">Startseite | Über uns | Leistungen | Kontakt | Gästebuch</span>
-          <span class="hw-old__h">Herzlich Willkommen auf unserer Homepage!</span>
-          <span class="hw-old__lines"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-          <span class="hw-old__img">Bild wird geladen …</span>
-          <span class="hw-old__foot">Tel. 0931 / 12 34 56 · Letzte Änderung 2014</span>
+      <div class="hw-ba" data-hw-ba data-reveal="scale">
+        <div class="hw-ba__bar" aria-hidden="true">
+          <i></i><i></i><i></i><span>Beispiel-Website einer Schreinerei</span>
         </div>
-        <div class="hw-ba__pane hw-ba__pane--new" aria-hidden="true">
-          <span class="hw-new__bar"
-            ><b>Muster Bad und Heizung</b><span class="hw-new__call">Anrufen</span></span
-          >
-          <span class="hw-new__h">Dein neues Bad, sauber geplant und gebaut.</span>
-          <span class="hw-new__chips"
-            ><span>Meisterbetrieb</span><span>Würzburg und Umland</span><span>Antwort in 24 h</span
-            ></span
-          >
-          <span class="hw-new__btns"
-            ><span class="hw-new__btn">Anfrage mit Foto</span><span
-              class="hw-new__btn hw-new__btn--ghost">Referenzen ansehen</span
-            ></span
-          >
-          <span class="hw-new__grid"><i></i><i></i><i></i></span>
+        <div class="hw-ba__view">
+          <img
+            class="hw-ba__img"
+            src="/assets/beispiel/alt-desktop-1440.webp"
+            srcset="/assets/beispiel/alt-desktop-960.webp 960w, /assets/beispiel/alt-desktop-1440.webp 1440w"
+            sizes="(min-width: 80rem) 1200px, 94vw"
+            width="1440"
+            height="900"
+            alt="Vorher: veraltete Website mit Lauftext, Besucherzähler, verpixeltem Foto und langem Fließtext ohne Telefonnummer"
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            class="hw-ba__img hw-ba__img--new"
+            src="/assets/beispiel/neu-desktop-1440.webp"
+            srcset="/assets/beispiel/neu-desktop-960.webp 960w, /assets/beispiel/neu-desktop-1440.webp 1440w"
+            sizes="(min-width: 80rem) 1200px, 94vw"
+            width="1440"
+            height="900"
+            alt="Nachher: moderne Website mit großem Küchenfoto, klarer Überschrift, Anrufknopf und Google-Bewertung"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="hw-ba__handle" aria-hidden="true"><span>‹ ›</span></span>
+          <label class="hw-ba__label">
+            <span class="visually-hidden">Vergleich verschieben: links vorher, rechts nachher</span>
+            <input class="hw-ba__range" type="range" min="0" max="100" value="50" />
+          </label>
+          <span class="hw-ba__tag hw-ba__tag--old" aria-hidden="true">Vorher</span>
+          <span class="hw-ba__tag hw-ba__tag--new" aria-hidden="true">Nachher</span>
         </div>
-        <span class="hw-ba__handle" aria-hidden="true"><span>‹ ›</span></span>
-        <label class="hw-ba__label">
-          <span class="visually-hidden">Vergleich verschieben: links vorher, rechts nachher</span>
-          <input class="hw-ba__range" type="range" min="0" max="100" value="38" />
-        </label>
-        <span class="hw-ba__tag hw-ba__tag--old" aria-hidden="true">Vorher</span>
-        <span class="hw-ba__tag hw-ba__tag--new" aria-hidden="true">Nachher</span>
       </div>
       <ul class="hw-ba__notes" role="list" data-reveal-group>
         <li>
-          <h3>Klare Botschaft</h3>
+          <h3>Sagt sofort, worum es geht</h3>
           <p>
-            Die Überschrift sagt, was du machst und wo. Ein „Herzlich Willkommen“ verrät dem Kunden
-            nichts.
+            Oben steht „Küchen und Möbel nach Maß“ und kein „Herzlich Willkommen“. Der Kunde weiß in
+            einer Sekunde, ob er richtig ist.
           </p>
         </li>
         <li>
-          <h3>Kontakt im Blick</h3>
-          <p>Anrufen und anfragen sind immer einen Tipp entfernt, auch beim Scrollen.</p>
+          <h3>Anrufen mit einem Tipp</h3>
+          <p>Vorher stand die Nummer im Impressum. Jetzt ist der Anrufknopf immer oben rechts.</p>
         </li>
         <li>
-          <h3>Vertrauen auf einen Blick</h3>
-          <p>
-            Meisterbetrieb, Einsatzgebiet und Antwortzeit stehen da, wo der Blick zuerst landet.
-          </p>
+          <h3>Echte Fotos, echtes Vertrauen</h3>
+          <p>Große Bilder der eigenen Arbeit und die Google-Bewertung direkt im ersten Blick.</p>
         </li>
       </ul>
-      <p class="hw-ba__hint">Beide Seiten sind beispielhafte Darstellungen.</p>
     </div>
   </section>
 
@@ -453,19 +477,32 @@ const steps = [
               id={`panel-${t.id}`}
               aria-labelledby={`tab-${t.id}`}
             >
-              <h3 class="hw-tabs__name">{t.label}</h3>
-              <p class="hw-tabs__lead">{t.lead}</p>
-              <ul class="hw-tabs__points" role="list">
-                {t.points.map((p) => (
-                  <li>{p}</li>
-                ))}
-              </ul>
-              <p class="hw-tabs__label">Typische Suchen deiner Kunden</p>
-              <ul class="hw-tabs__chips" role="list">
-                {t.searches.map((s) => (
-                  <li>{s}</li>
-                ))}
-              </ul>
+              <img
+                class="hw-tabs__photo"
+                src={`/assets/beispiel/${t.photo}-640.webp`}
+                srcset={`/assets/beispiel/${t.photo}-640.webp 640w, /assets/beispiel/${t.photo}-960.webp 960w`}
+                sizes="(min-width: 64rem) 40vw, 92vw"
+                width="960"
+                height="720"
+                alt={t.photoAlt}
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="hw-tabs__body">
+                <h3 class="hw-tabs__name">{t.label}</h3>
+                <p class="hw-tabs__lead">{t.lead}</p>
+                <ul class="hw-tabs__points" role="list">
+                  {t.points.map((p) => (
+                    <li>{p}</li>
+                  ))}
+                </ul>
+                <p class="hw-tabs__label">Typische Suchen deiner Kunden</p>
+                <ul class="hw-tabs__chips" role="list">
+                  {t.searches.map((s) => (
+                    <li>{s}</li>
+                  ))}
+                </ul>
+              </div>
             </div>
           ))
         }
@@ -633,6 +670,34 @@ const steps = [
     const set = (): void => ba.style.setProperty('--pos', `${range.value}%`);
     range.addEventListener('input', set);
     set();
+    // Beim ersten Hereinscrollen einmal von der alten zur neuen Seite wischen.
+    const calm = !document.documentElement.classList.contains('has-motion');
+    if (!calm && 'IntersectionObserver' in window) {
+      range.value = '100';
+      set();
+      let touched = false;
+      range.addEventListener('pointerdown', () => (touched = true), { once: true });
+      const io = new IntersectionObserver(
+        ([e]) => {
+          if (!e.isIntersecting) return;
+          io.disconnect();
+          const from = 100;
+          const to = 8;
+          const start = performance.now() + 700;
+          const step = (now: number): void => {
+            if (touched) return;
+            const t = Math.min(1, Math.max(0, (now - start) / 2200));
+            const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            range.value = String(Math.round(from + (to - from) * eased));
+            set();
+            if (t < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        },
+        { threshold: 0.5 },
+      );
+      io.observe(ba);
+    }
   }
 
   /* Anrufleiste auf dem Handy erscheint, sobald der Seitenkopf verlassen ist,
@@ -719,197 +784,203 @@ const steps = [
     font-weight: 700;
   }
 
-  /* Handy-Szene */
+  /* Handy-Szene: echtes Smartphone, darin scrollt die Beispiel-Website. */
   .hw-phone-wrap {
     margin: 0;
     justify-self: center;
     display: grid;
     justify-items: center;
-    gap: 0.75rem;
+    gap: 1rem;
   }
   .hw-phone {
     position: relative;
-    inline-size: min(300px, 68vw);
-    aspect-ratio: 9 / 18.5;
-    padding: 10px;
-    border-radius: 2.4rem;
-    background: linear-gradient(160deg, #2a2e33, #101215);
+    inline-size: min(340px, 72vw);
+    aspect-ratio: 9 / 19.3;
+    padding: 11px;
+    border-radius: 3.4rem;
+    background: linear-gradient(
+      145deg,
+      #5b6066 0%,
+      #2b2f34 18%,
+      #1a1c1f 50%,
+      #34383d 82%,
+      #6a6f75 100%
+    );
     box-shadow:
-      0 0 0 1px #3d434a,
-      0 40px 80px rgba(0, 0, 0, 0.55),
-      0 0 120px rgba(0, 227, 242, 0.12);
+      inset 0 0 0 1.5px rgba(255, 255, 255, 0.18),
+      inset 0 0 0 5px #0d0e10,
+      0 50px 90px -20px rgba(0, 0, 0, 0.75),
+      0 0 140px rgba(0, 227, 242, 0.1);
+  }
+  .hw-phone__key {
+    position: absolute;
+    inline-size: 4px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #3a3e43, #6a6f75);
+  }
+  .hw-phone__key--a {
+    inset-inline-start: -3px;
+    inset-block-start: 18%;
+    block-size: 7%;
+  }
+  .hw-phone__key--b {
+    inset-inline-start: -3px;
+    inset-block-start: 28%;
+    block-size: 11%;
+  }
+  .hw-phone__key--c {
+    inset-inline-end: -3px;
+    inset-block-start: 25%;
+    block-size: 14%;
   }
   .hw-phone__screen {
     position: relative;
     block-size: 100%;
     overflow: hidden;
-    border-radius: 1.9rem;
-    background: #f4f1ea;
-    color: #1d1a16;
-    display: flex;
-    flex-direction: column;
-    font-family: var(--font-body);
+    border-radius: 2.75rem;
+    background: #f5f0e8;
+    container-type: size;
   }
-  .hw-site__bar {
+  .hw-phone__site {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    margin-block-start: 2.6rem;
+  }
+  html.has-motion .hw-phone__site {
+    animation: hw-scroll 26s cubic-bezier(0.65, 0, 0.35, 1) 1.2s infinite;
+  }
+  @keyframes hw-scroll {
+    0%,
+    8% {
+      transform: translateY(0);
+    }
+    30%,
+    38% {
+      transform: translateY(calc(-28% + 30cqh));
+    }
+    60%,
+    68% {
+      transform: translateY(calc(-100% + 100cqh - 2.6rem));
+    }
+    92%,
+    100% {
+      transform: translateY(0);
+    }
+  }
+  .hw-phone__status {
+    position: absolute;
+    inset: 0 0 auto;
+    block-size: 2.6rem;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 1.6rem 1rem 0.7rem;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
+    justify-content: space-between;
+    padding: 0.4rem 1.6rem 0;
+    background: #f5f0e8;
+    color: #1d1b16;
+    font: 600 0.8rem/1 var(--font-body);
   }
-  .hw-site__burger {
-    inline-size: 18px;
-    block-size: 10px;
-    border-block: 2px solid currentColor;
-  }
-  .hw-site__hero {
-    display: grid;
-    gap: 0.55rem;
-    margin: 0 0.6rem;
-    padding: 1.1rem 0.9rem 1rem;
-    border-radius: 0.6rem;
-    color: #fff;
+  .hw-phone__status i {
+    inline-size: 2.6rem;
+    block-size: 0.7rem;
+    border-radius: 0.25rem;
     background:
-      linear-gradient(180deg, rgba(20, 16, 12, 0.15), rgba(20, 16, 12, 0.85)),
-      repeating-linear-gradient(100deg, #8a5a33 0 14px, #7a4e2b 14px 22px, #93633b 22px 40px);
-  }
-  .hw-site__kicker {
-    font-size: 0.55rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+      linear-gradient(90deg, #1d1b16 0 70%, transparent 70%) right / 1.4rem 100% no-repeat,
+      radial-gradient(circle at 20% 60%, #1d1b16 0 2px, transparent 2.5px),
+      radial-gradient(circle at 45% 60%, #1d1b16 0 2px, transparent 2.5px);
     opacity: 0.85;
   }
-  .hw-site__h {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1.15rem;
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-  }
-  .hw-site__btns {
-    display: flex;
-    gap: 0.35rem;
-    flex-wrap: wrap;
-  }
-  .hw-site__btn {
-    padding: 0.4rem 0.55rem;
-    font-size: 0.58rem;
-    font-weight: 700;
-    background: rgba(255, 255, 255, 0.16);
-    border: 1px solid rgba(255, 255, 255, 0.4);
-  }
-  .hw-site__btn--call {
-    background: #f2b33d;
-    border-color: #f2b33d;
-    color: #1d1a16;
-  }
-  .hw-site__stars {
-    margin: 0.8rem 1rem 0.5rem;
-    color: #d99a1e;
-    font-size: 0.8rem;
-    letter-spacing: 0.08em;
-  }
-  .hw-site__stars small {
-    color: #5c564d;
-    letter-spacing: 0;
-    font-size: 0.6rem;
-  }
-  .hw-site__tiles {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.4rem;
-    margin: 0 0.6rem;
-    flex: 1;
-  }
-  .hw-site__tiles span {
-    border-radius: 0.4rem;
-    background: linear-gradient(135deg, #d9cfbf, #c4b59d);
-  }
-  .hw-site__tiles span:nth-child(2) {
-    background: linear-gradient(135deg, #b98b5e, #8e6440);
-  }
-  .hw-site__tiles span:nth-child(3) {
-    background: linear-gradient(135deg, #7d8a8f, #56636a);
-  }
-  .hw-toast {
+  .hw-phone__island {
     position: absolute;
-    inset-inline: -8% 8%;
-    display: grid;
-    gap: 0.1rem;
-    padding: 0.7rem 0.9rem 0.7rem 2.6rem;
-    border: 1px solid rgba(0, 227, 242, 0.35);
-    background: rgba(19, 21, 24, 0.92);
-    color: var(--ks-bone);
-    font-size: 0.72rem;
-    line-height: 1.3;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    inset-block-start: 0.55rem;
+    inset-inline-start: 50%;
+    translate: -50% 0;
+    inline-size: 32%;
+    block-size: 1.55rem;
+    border-radius: 999px;
+    background: #000;
   }
-  .hw-toast::before {
-    content: '';
+  .hw-phone__shine {
     position: absolute;
-    inset-block-start: 50%;
-    inset-inline-start: 0.9rem;
-    inline-size: 0.9rem;
-    block-size: 0.9rem;
-    translate: 0 -50%;
-    border-radius: 50%;
-    background: var(--ks-cyan);
-    box-shadow: 0 0 0 4px rgba(0, 227, 242, 0.18);
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(115deg, rgba(255, 255, 255, 0.14), transparent 28%);
+    pointer-events: none;
   }
-  .hw-toast b {
-    font-size: 0.78rem;
+  .hw-note {
+    position: absolute;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0.7rem;
+    align-items: start;
+    inline-size: min(300px, 76vw);
+    padding: 0.8rem 0.9rem;
+    border-radius: 1.4rem;
+    background: rgba(246, 246, 246, 0.86);
+    -webkit-backdrop-filter: blur(18px) saturate(1.6);
+    backdrop-filter: blur(18px) saturate(1.6);
+    color: #111;
+    font: 0.78rem/1.35 var(--font-body);
+    box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.6);
   }
-  .hw-toast span {
-    color: var(--text-muted);
+  .hw-note i {
+    display: grid;
+    place-items: center;
+    inline-size: 2.1rem;
+    block-size: 2.1rem;
+    border-radius: 0.6rem;
+    background: #2f4a3a;
+    color: #f5f0e8;
+    font:
+      700 1rem/1 Georgia,
+      serif;
+    font-style: normal;
   }
-  .hw-toast--a {
-    inset-block-start: 22%;
+  .hw-note b {
+    display: block;
+    font-size: 0.82rem;
   }
-  .hw-toast--b {
-    inset-block-start: 47%;
-    inset-inline: 12% -10%;
+  .hw-note small {
+    color: #666;
+    font-size: 0.7rem;
   }
-  .hw-toast--c {
-    inset-block-start: 72%;
+  .hw-note--a {
+    inset-block-start: 16%;
+    inset-inline-start: -22%;
   }
-  html.has-motion .hw-toast {
+  .hw-note--b {
+    inset-block-start: 58%;
+    inset-inline-end: -24%;
+  }
+  html.has-motion .hw-note {
     opacity: 0;
-    animation: hw-toast 9s var(--ease-out) infinite;
+    animation: hw-note 9s var(--ease-out) 2s infinite;
   }
-  html.has-motion .hw-toast--b {
-    animation-delay: 1.4s;
+  html.has-motion .hw-note--b {
+    animation-delay: 5.5s;
   }
-  html.has-motion .hw-toast--c {
-    animation-delay: 2.8s;
-  }
-  @keyframes hw-toast {
+  @keyframes hw-note {
     0% {
       opacity: 0;
-      transform: translate3d(0, 1rem, 0) scale(0.96);
+      transform: translate3d(0, 1.2rem, 0) scale(0.92);
     }
-    6%,
-    70% {
+    7%,
+    55% {
       opacity: 1;
       transform: none;
     }
-    80%,
+    65%,
     100% {
       opacity: 0;
-      transform: translate3d(0, -0.5rem, 0);
+      transform: translate3d(0, -0.6rem, 0) scale(0.97);
     }
   }
-  html.has-motion .hw-site__btn--call {
-    animation: hw-pulse 2.4s ease-in-out infinite;
-  }
-  @keyframes hw-pulse {
-    0%,
-    100% {
-      box-shadow: 0 0 0 0 rgba(242, 179, 61, 0.6);
+  @media (max-width: 40rem) {
+    .hw-note--a {
+      inset-inline-start: -6%;
     }
-    50% {
-      box-shadow: 0 0 0 6px rgba(242, 179, 61, 0);
+    .hw-note--b {
+      inset-inline-end: -6%;
     }
   }
   .hw-phone__caption {
@@ -936,83 +1007,61 @@ const steps = [
     max-width: min(50ch, 100%);
   }
 
-  /* --- Weg des Kunden ---------------------------------------------------- */
-  .hw-journey__track {
-    position: relative;
-  }
-  .hw-journey__line {
-    position: absolute;
-    inset-block: 0.55rem 0;
-    inset-inline-start: 0.55rem;
-    inline-size: 2px;
-    background: var(--line);
-  }
-  .hw-journey__fill {
-    position: absolute;
-    inset: 0;
-    background: var(--ks-cyan);
-    transform-origin: top;
-    transform: scaleY(var(--progress, 1));
-    box-shadow: 0 0 18px rgba(0, 227, 242, 0.6);
-  }
-  html.has-motion .hw-journey__fill {
-    transform: scaleY(var(--progress, 0));
-  }
-  .hw-journey__list {
+  /* --- Weg des Kunden: vier Bilder ------------------------------------ */
+  .hw-journey {
     margin: 0;
     padding: 0;
     list-style: none;
     display: grid;
-    gap: clamp(1.75rem, 3vw, 2.5rem);
+    gap: clamp(1.5rem, 3vw, 2rem);
   }
-  .hw-journey__item {
-    position: relative;
-    padding-inline-start: 2.75rem;
+  .hw-journey__media {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 1.75rem;
+    background: #f5f0e8;
+    box-shadow: 0 30px 60px -25px rgba(0, 0, 0, 0.7);
   }
-  .hw-journey__dot {
-    position: absolute;
-    inset-block-start: 0.15rem;
-    inset-inline-start: 0;
-    inline-size: 1.15rem;
-    block-size: 1.15rem;
-    border-radius: 50%;
-    border: 2px solid var(--ks-cyan);
-    background: var(--ks-cream);
+  .hw-journey__media img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 900ms var(--ease-out);
+  }
+  .hw-journey__item:hover .hw-journey__media img {
+    transform: scale(1.04);
   }
   .hw-journey__item h3 {
-    font-size: clamp(1.3rem, 2vw, 1.7rem);
+    margin-block-start: 1.25rem;
+    font-size: clamp(1.3rem, 2vw, 1.6rem);
   }
   .hw-journey__item p {
     margin-block-start: 0.5rem;
     color: var(--text-muted);
     font-size: var(--fs-small);
-    max-width: min(42ch, 100%);
+  }
+  .hw-hint {
+    margin-block-start: 1.75rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  @media (min-width: 40rem) {
+    .hw-journey {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
   @media (min-width: 64rem) {
-    .hw-journey__line {
-      inset-block: 0.55rem auto;
-      inset-inline: 0;
-      inline-size: auto;
-      block-size: 2px;
-    }
-    .hw-journey__fill {
-      transform-origin: left;
-      transform: scaleX(var(--progress, 1));
-    }
-    html.has-motion .hw-journey__fill {
-      transform: scaleX(var(--progress, 0));
-    }
-    .hw-journey__list {
+    .hw-journey {
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: clamp(1.5rem, 3vw, 3rem);
     }
-    .hw-journey__item {
-      padding-inline-start: 0;
-      padding-block-start: 2.5rem;
+    .hw-journey__item:nth-child(even) {
+      margin-block-start: 3rem;
     }
   }
 
-  /* --- Checkliste -------------------------------------------------------- */
+  /* --- Checkliste als Bento mit Ausschnitten der Beispiel-Website -------- */
   .hw-check {
     margin: 0;
     padding: 0;
@@ -1021,33 +1070,65 @@ const steps = [
     gap: 1rem;
   }
   .hw-check__item {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
     padding: clamp(1.5rem, 2.5vw, 2rem);
-    border: 1px solid var(--line);
+    border-radius: 1.5rem;
     background: var(--ks-cream);
-    transition:
-      border-color 400ms var(--ease-out),
-      transform 400ms var(--ease-out);
+    transition: transform 500ms var(--ease-out);
   }
   .hw-check__item:hover {
-    border-color: color-mix(in srgb, var(--ks-cyan) 45%, var(--line));
     transform: translateY(-4px);
   }
-  .hw-icon {
-    display: block;
-    margin-block-end: 1.1rem;
-    fill: none;
-    stroke: var(--ks-cyan);
-    stroke-width: 1.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+  .hw-check__item--img {
+    padding: 0;
+    overflow: hidden;
   }
-  html.has-motion .hw-check__item .hw-icon path {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    transition: stroke-dashoffset 1400ms var(--ease-out) calc(var(--reveal-delay, 0ms) + 250ms);
+  .hw-check__media {
+    position: relative;
+    block-size: 15rem;
+    overflow: hidden;
+    background:
+      radial-gradient(120% 90% at 50% 100%, rgba(181, 128, 63, 0.35), transparent 60%),
+      linear-gradient(180deg, #23272b, #1a1d20);
   }
-  html.has-motion .hw-check__item.is-in .hw-icon path {
-    stroke-dashoffset: 0;
+  .hw-check__media img {
+    position: absolute;
+    inset-inline: 12%;
+    inset-block-start: 1.75rem;
+    inline-size: 76%;
+    block-size: auto;
+    border-radius: 1.1rem;
+    box-shadow: 0 25px 50px -15px rgba(0, 0, 0, 0.8);
+    transition: transform 900ms var(--ease-out);
+  }
+  .hw-check__item--img:hover .hw-check__media img {
+    transform: translateY(-1.25rem);
+  }
+  .hw-check__item--img .hw-check__text {
+    padding: 0 clamp(1.5rem, 2.5vw, 2rem) clamp(1.5rem, 2.5vw, 2rem);
+  }
+  .hw-check__badge {
+    display: grid;
+    place-items: center;
+    inline-size: 2.6rem;
+    block-size: 2.6rem;
+    border-radius: 50%;
+    background: rgba(0, 227, 242, 0.14);
+    color: var(--ks-cyan);
+    font-weight: 700;
+  }
+  html.has-motion .hw-check__badge {
+    transform: scale(0.4);
+    opacity: 0;
+    transition:
+      transform 700ms cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--reveal-delay, 0ms) + 300ms),
+      opacity 400ms ease calc(var(--reveal-delay, 0ms) + 300ms);
+  }
+  html.has-motion .hw-check__item.is-in .hw-check__badge {
+    transform: none;
+    opacity: 1;
   }
   .hw-check__item h3 {
     font-size: clamp(1.15rem, 1.6vw, 1.35rem);
@@ -1061,172 +1142,83 @@ const steps = [
   @media (min-width: 40rem) {
     .hw-check {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-flow: dense;
+    }
+    .hw-check__item--img {
+      grid-column: span 2;
     }
   }
   @media (min-width: 72rem) {
     .hw-check {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-    .hw-check__item:first-child,
-    .hw-check__item:last-child {
-      grid-column: span 2;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
     }
   }
 
-  /* --- Vorher / Nachher -------------------------------------------------- */
+  /* --- Vorher / Nachher: echte Beispielseiten im Browserfenster ---------- */
   .hw-ba {
-    --pos: 38%;
-    position: relative;
-    aspect-ratio: 16 / 10;
-    max-block-size: 34rem;
-    inline-size: 100%;
+    --pos: 50%;
     overflow: hidden;
-    border: 1px solid var(--line-strong);
-    user-select: none;
+    border-radius: 1.25rem;
+    background: #2a2e33;
+    box-shadow: 0 50px 100px -30px rgba(0, 0, 0, 0.8);
   }
-  .hw-ba__pane {
-    position: absolute;
-    inset: 0;
+  .hw-ba__bar {
     display: flex;
-    flex-direction: column;
-    gap: clamp(0.5rem, 1.6vw, 1.1rem);
-    padding: clamp(1rem, 3vw, 2.5rem);
-    overflow: hidden;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.75rem 1rem;
+    background: #1f2226;
   }
-  .hw-ba__pane--old {
-    background: #e9e6dc;
-    color: #333;
-    font-family: 'Times New Roman', serif;
+  .hw-ba__bar i {
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+    border-radius: 50%;
+    background: #ff5f57;
   }
-  .hw-old__bar {
-    padding: 0.35rem 0.5rem;
-    background: #3a5f8f;
-    color: #fff;
-    font-size: clamp(0.55rem, 1.2vw, 0.8rem);
+  .hw-ba__bar i:nth-child(2) {
+    background: #febc2e;
+  }
+  .hw-ba__bar i:nth-child(3) {
+    background: #28c840;
+  }
+  .hw-ba__bar span {
+    flex: 1;
+    max-inline-size: 26rem;
+    margin-inline: auto;
+    padding: 0.3rem 1rem;
+    border-radius: 999px;
+    background: #2f3338;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    text-align: center;
     white-space: nowrap;
     overflow: hidden;
+    text-overflow: ellipsis;
   }
-  .hw-old__h {
-    color: #8b1c1c;
-    font-size: clamp(0.9rem, 2.4vw, 1.7rem);
-    font-style: italic;
+  .hw-ba__view {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    user-select: none;
   }
-  .hw-old__lines {
-    display: grid;
-    gap: 0.45rem;
+  .hw-ba__img {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: top;
   }
-  .hw-old__lines i {
-    display: block;
-    block-size: 0.45rem;
-    background: #b9b4a7;
-  }
-  .hw-old__lines i:nth-child(3n) {
-    inline-size: 70%;
-  }
-  .hw-old__img {
-    flex: 1;
-    display: grid;
-    place-items: center;
-    border: 2px dashed #b9b4a7;
-    color: #888;
-    font-size: clamp(0.6rem, 1.3vw, 0.85rem);
-  }
-  .hw-old__foot {
-    font-size: clamp(0.5rem, 1vw, 0.7rem);
-    color: #777;
-    text-align: center;
-  }
-  /* Inhalt rechtsbündig, damit er schon in der Ausgangsstellung zu sehen ist. */
-  .hw-ba__pane--new {
-    align-items: flex-end;
-    text-align: end;
+  .hw-ba__img--new {
     clip-path: inset(0 0 0 var(--pos));
-    background:
-      radial-gradient(60% 80% at 85% 10%, rgba(0, 227, 242, 0.18), transparent 60%),
-      linear-gradient(160deg, #15181c, #0b0c0e);
-    color: var(--ks-bone);
-  }
-  .hw-new__bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: clamp(0.6rem, 1.3vw, 0.9rem);
-  }
-  .hw-new__call {
-    padding: 0.35rem 0.7rem;
-    background: var(--ks-cyan);
-    color: var(--ks-black);
-    font-weight: 700;
-  }
-  .hw-new__h {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(1.1rem, 3.6vw, 2.8rem);
-    line-height: 1.02;
-    letter-spacing: -0.035em;
-    max-inline-size: 16ch;
-  }
-  .hw-new__bar {
-    align-self: stretch;
-  }
-  .hw-new__grid {
-    align-self: stretch;
-    margin-inline-start: 38%;
-  }
-  .hw-new__chips {
-    justify-content: flex-end;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-  .hw-new__chips span {
-    padding: 0.25rem 0.55rem;
-    border: 1px solid rgba(0, 227, 242, 0.4);
-    font-size: clamp(0.5rem, 1vw, 0.75rem);
-    color: var(--ks-cyan);
-  }
-  .hw-new__btns {
-    justify-content: flex-end;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-  .hw-new__btn {
-    padding: clamp(0.35rem, 1vw, 0.7rem) clamp(0.6rem, 1.6vw, 1.1rem);
-    background: var(--ks-cyan);
-    color: var(--ks-black);
-    font-weight: 700;
-    font-size: clamp(0.55rem, 1.1vw, 0.85rem);
-  }
-  .hw-new__btn--ghost {
-    background: transparent;
-    color: var(--ks-bone);
-    border: 1px solid var(--line-strong);
-  }
-  .hw-new__grid {
-    flex: 1;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.5rem;
-  }
-  .hw-new__grid i {
-    display: block;
-    background: linear-gradient(135deg, #3a4148, #23282d);
-  }
-  .hw-new__grid i:nth-child(2) {
-    background: linear-gradient(135deg, #b4c3c7, #7f9399);
-  }
-  .hw-new__grid i:nth-child(3) {
-    background: linear-gradient(135deg, #52615f, #2e3836);
   }
   .hw-ba__handle {
     position: absolute;
     inset-block: 0;
     inset-inline-start: var(--pos);
-    inline-size: 2px;
-    translate: -1px 0;
-    background: var(--ks-cyan);
-    box-shadow: 0 0 20px rgba(0, 227, 242, 0.8);
+    inline-size: 3px;
+    translate: -1.5px 0;
+    background: #fff;
+    box-shadow: 0 0 24px rgba(0, 0, 0, 0.5);
     pointer-events: none;
   }
   .hw-ba__handle span {
@@ -1236,15 +1228,16 @@ const steps = [
     translate: -50% -50%;
     display: grid;
     place-items: center;
-    inline-size: 2.75rem;
-    block-size: 2.75rem;
+    inline-size: 3.25rem;
+    block-size: 3.25rem;
     border-radius: 50%;
-    background: var(--ks-cyan);
-    color: var(--ks-black);
+    background: #fff;
+    color: #111;
     font-weight: 700;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
   }
   html.has-motion .hw-ba__handle span {
-    animation: hw-nudge 2.8s ease-in-out 1s 2;
+    animation: hw-nudge 2.8s ease-in-out 1.5s 2;
   }
   @keyframes hw-nudge {
     0%,
@@ -1252,10 +1245,10 @@ const steps = [
       transform: none;
     }
     30% {
-      transform: translateX(-10px);
+      transform: translateX(-12px);
     }
     60% {
-      transform: translateX(10px);
+      transform: translateX(12px);
     }
   }
   .hw-ba__label {
@@ -1277,49 +1270,44 @@ const steps = [
   }
   .hw-ba__tag {
     position: absolute;
-    inset-block-end: 0.75rem;
-    padding: 0.25rem 0.6rem;
-    font-size: 0.75rem;
+    inset-block-end: 1rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
     font-weight: 700;
     pointer-events: none;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
   }
   .hw-ba__tag--old {
-    inset-inline-start: 0.75rem;
-    background: #333;
+    inset-inline-start: 1rem;
+    background: rgba(0, 0, 0, 0.65);
     color: #fff;
   }
   .hw-ba__tag--new {
-    inset-inline-end: 0.75rem;
-    background: var(--ks-cyan);
-    color: var(--ks-black);
+    inset-inline-end: 1rem;
+    background: rgba(255, 255, 255, 0.85);
+    color: #111;
   }
   .hw-ba__notes {
     margin: clamp(2rem, 4vw, 3rem) 0 0;
     padding: 0;
     list-style: none;
     display: grid;
-    gap: 1.5rem;
+    gap: 1rem;
+  }
+  .hw-ba__notes li {
+    padding: 1.5rem;
+    border-radius: 1.25rem;
+    background: rgba(255, 255, 255, 0.04);
   }
   .hw-ba__notes h3 {
-    font-size: 1.25rem;
-  }
-  .hw-ba__notes h3::before {
-    content: '';
-    display: block;
-    inline-size: 2.5rem;
-    block-size: 2px;
-    margin-block-end: 1rem;
-    background: var(--ks-cyan);
+    font-size: 1.2rem;
   }
   .hw-ba__notes p {
     margin-block-start: 0.4rem;
     color: var(--text-muted);
     font-size: var(--fs-small);
-  }
-  .hw-ba__hint {
-    margin-block-start: 1.5rem;
-    font-size: 0.8rem;
-    color: var(--text-muted);
   }
   @media (min-width: 48rem) {
     .hw-ba__notes {
@@ -1327,8 +1315,8 @@ const steps = [
     }
   }
   @media (max-width: 40rem) {
-    .hw-ba {
-      aspect-ratio: 4 / 5;
+    .hw-ba__view {
+      aspect-ratio: 4 / 3.4;
     }
   }
 
@@ -1340,7 +1328,8 @@ const steps = [
     margin-block-end: clamp(1.5rem, 3vw, 2.5rem);
   }
   .hw-tabs__tab {
-    padding: 0.7rem 1.1rem;
+    padding: 0.7rem 1.2rem;
+    border-radius: 999px;
     border: 1px solid var(--line-strong);
     background: transparent;
     color: var(--text);
@@ -1362,9 +1351,31 @@ const steps = [
     color: var(--ks-black);
   }
   .hw-tabs__panel {
-    padding: clamp(1.5rem, 3.5vw, 3rem);
-    border: 1px solid var(--line);
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 3rem);
+    align-items: center;
+    padding: clamp(1rem, 2vw, 1.25rem);
+    border-radius: 1.75rem;
     background: var(--ks-paper);
+  }
+  .hw-tabs__panel[hidden] {
+    display: none;
+  }
+  .hw-tabs__photo {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 1.25rem;
+  }
+  .hw-tabs__body {
+    padding: 0.5rem clamp(0.5rem, 2vw, 1.5rem) 1rem;
+  }
+  @media (min-width: 64rem) {
+    .hw-tabs__panel {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    }
   }
   .hw-tabs__panel + .hw-tabs__panel {
     margin-block-start: 1rem;
@@ -1412,13 +1423,19 @@ const steps = [
     color: var(--text-muted);
   }
   .hw-tabs__points li::before {
-    content: '';
+    content: '✓';
     position: absolute;
     inset-inline-start: 0;
-    inset-block-start: 0.7em;
-    inline-size: 1rem;
-    block-size: 2px;
-    background: var(--ks-cyan);
+    inset-block-start: 0.15em;
+    display: grid;
+    place-items: center;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    border-radius: 50%;
+    background: rgba(0, 227, 242, 0.14);
+    color: var(--ks-cyan);
+    font-size: 0.7rem;
+    font-weight: 700;
   }
   .hw-tabs__label {
     margin-block-start: 1.75rem;
@@ -1435,8 +1452,10 @@ const steps = [
     gap: 0.5rem;
   }
   .hw-tabs__chips li {
-    padding: 0.4rem 0.75rem;
-    border: 1px solid var(--line-strong);
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 0;
     font-size: 0.85rem;
   }
   .hw-tabs__chips li::before {
@@ -1518,28 +1537,33 @@ const steps = [
     margin: 0 0 2rem;
     padding: 0;
     list-style: none;
-    border-inline-start: 2px solid var(--line);
+    display: grid;
+    gap: 0.75rem;
   }
   .hw-steps__item {
-    position: relative;
-    padding: 0 0 2rem 2rem;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.25rem 1rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: 1.25rem;
+    background: rgba(255, 255, 255, 0.04);
   }
   .hw-steps__item::before {
-    content: '';
-    position: absolute;
-    inset-inline-start: -0.45rem;
-    inset-block-start: 0.35rem;
-    inline-size: 0.8rem;
-    block-size: 0.8rem;
+    content: '✓';
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    inline-size: 2.4rem;
+    block-size: 2.4rem;
     border-radius: 50%;
-    background: var(--ks-cyan);
-    box-shadow: 0 0 0 5px rgba(0, 227, 242, 0.15);
+    background: rgba(0, 227, 242, 0.14);
+    color: var(--ks-cyan);
+    font-weight: 700;
   }
   .hw-steps__item h3 {
-    font-size: 1.35rem;
+    font-size: 1.25rem;
   }
   .hw-steps__item p {
-    margin-block-start: 0.4rem;
     color: var(--text-muted);
     font-size: var(--fs-small);
     max-width: min(48ch, 100%);
@@ -1564,12 +1588,12 @@ const steps = [
     gap: 0.6rem;
     align-content: start;
     padding: clamp(1.5rem, 2.5vw, 2rem);
-    border: 1px solid var(--line);
+    border-radius: 1.5rem;
     background: var(--ks-cream);
-    transition: border-color 400ms var(--ease-out);
+    transition: transform 500ms var(--ease-out);
   }
   .hw-rel__item:hover {
-    border-color: color-mix(in srgb, var(--ks-cyan) 45%, var(--line));
+    transform: translateY(-4px);
   }
   .hw-rel__name {
     color: var(--text);
