@@ -40,7 +40,7 @@ const showGoogleProfile = work.slug === 'kinderkoerbchen';
 <BaseLayout
   title={work.seoTitle ??
     `${work.title}: ${work.stage === 'preview' ? 'Website-Entwurf' : 'Referenz'}`}
-  description={work.tagline.slice(0, 155)}
+  description={work.metaDescription ?? work.tagline.slice(0, 155)}
   jsonLd={[breadcrumbJsonLd(breadcrumbs), faqPageJsonLd(work.faqs)]}
 >
   <header class="chero section--paper">

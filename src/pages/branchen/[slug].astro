@@ -12,7 +12,10 @@ import { getService, type ServiceKey } from '../../config/services';
 import { works, type ProjectWork } from '../../config/cases';
 
 export function getStaticPaths() {
-  return industries.map((industry) => ({
+  // Handwerk hat eine eigene, ausgebaute Seite: src/pages/branchen/handwerk.astro
+  return industries
+    .filter((industry) => industry.slug !== 'handwerk')
+    .map((industry) => ({
     params: { slug: industry.slug },
     props: { industry },
   }));
