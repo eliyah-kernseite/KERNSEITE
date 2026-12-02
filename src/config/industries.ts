@@ -84,6 +84,11 @@ export const industries: readonly Industry[] = [
       'Im ersten Gespräch klären wir, welche Leistungen, Aufträge und Bewerber für deinen Betrieb wirklich zählen.',
     faqs: [
       {
+        question: 'Ich kenne mich mit Websites gar nicht aus. Ist das ein Problem?',
+        answer:
+          'Nein, so geht es den meisten Handwerkern. Du erzählst uns von deinem Betrieb, um Technik, Texte und Google kümmern wir uns. Du siehst früh einen Entwurf und sagst einfach, was dir gefällt und was nicht. Fachbegriffe musst du dafür keine kennen.',
+      },
+      {
         question: 'Was gehört auf die Website eines Handwerksbetriebs?',
         answer:
           'Das Wichtigste sind deine Leistungen, dein Einsatzgebiet und echte Bilder aus deiner Arbeit. Dazu kommen eine kurze Vorstellung des Betriebs, Referenzen, Kontaktwege und bei Bedarf ein Bereich für Bewerber. Wichtig ist, dass Kunden schnell erkennen, ob du für ihr Anliegen der richtige Ansprechpartner bist.',

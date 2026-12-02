@@ -229,19 +229,19 @@ const why = [
   {
     chip: 'Tempo',
     title: 'Lädt sofort, auch mit schlechtem Netz',
-    text: 'Wer auf der Baustelle oder im Dorf drei Sekunden warten muss, ruft den Nächsten an. Meine Seiten sind in unter einer Sekunde da.',
+    text: 'Wer auf der Baustelle oder im Dorf drei Sekunden warten muss, ruft den Nächsten an. Unsere Seiten sind in unter einer Sekunde da.',
   },
   {
     chip: 'Ruhe',
     title: 'Du kümmerst dich um dein Handwerk',
-    text: 'Technik, Updates, Sicherheit und Google-Profil übernehme ich. Bei dir kommen die Anfragen an.',
+    text: 'Technik, Updates, Sicherheit und Google-Profil übernehmen wir. Bei dir kommen die Anfragen an.',
   },
 ];
 
 const steps = [
   {
     title: 'Erstgespräch',
-    text: 'Wir reden über deinen Betrieb, die Aufträge, die du dir wünschst, und dein Einsatzgebiet. Am Telefon oder bei dir vor Ort.',
+    text: 'Wir reden über deinen Betrieb, die Aufträge, die du dir wünschst, und dein Einsatzgebiet. Am Telefon oder bei dir vor Ort. Auskennen musst du dich mit Websites nicht.',
   },
   {
     title: 'Entwurf',
@@ -376,55 +376,15 @@ const steps = [
         }
       </ol>
       <p class="hw-hint">Alle Bilder zeigen eine erfundene Beispiel-Schreinerei.</p>
-    </div>
-  </section>
-
-  <!-- Checkliste -------------------------------------------------------- -->
-  <section class="section section--paper">
-    <div class="content">
-      <div class="hw-head">
-        <h2 class="hw-h2" data-split>
-          Was auf deine Website gehört.
-          <span class="h2-sub">Die Checkliste für Handwerksbetriebe</span>
-        </h2>
-        <p class="hw-head__text" data-reveal>
-          Zehn Dinge, die eine gute Homepage für Handwerker ausmachen. Fehlt eins davon, gehen
-          Anfragen verloren, meistens ohne dass du es je erfährst.
-        </p>
-      </div>
-      <ul class="hw-check" role="list" data-reveal-group>
-        {
-          checklist.map((item) => (
-            <li class:list={['hw-check__item', { 'hw-check__item--img': !!item.img }]}>
-              {item.img ? (
-                <div class="hw-check__media">
-                  <img
-                    src={item.img.src}
-                    width="600"
-                    height={item.img.h}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-              ) : (
-                <span class="hw-check__badge" aria-hidden="true">
-                  ✓
-                </span>
-              )}
-              <div class="hw-check__text">
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </div>
-            </li>
-          ))
-        }
-      </ul>
+      <p class="hw-next" data-reveal>
+        An jeder dieser Stellen springen Kunden ab, wenn die Website nicht mitspielt.
+        <a href="#vorher-nachher">Wie groß der Unterschied ist, siehst du hier.</a>
+      </p>
     </div>
   </section>
 
   <!-- Vorher / Nachher -------------------------------------------------- -->
-  <section class="section section--surface">
+  <section class="section section--surface" id="vorher-nachher">
     <div class="content">
       <h2 class="hw-h2" data-split>
         Vorher. Nachher.
@@ -483,11 +443,15 @@ const steps = [
           <p>Große Bilder der eigenen Arbeit und die Google-Bewertung direkt im ersten Blick.</p>
         </li>
       </ul>
+      <p class="hw-next" data-reveal>
+        Das ist der Teil, den man sieht.
+        <a href="#im-hintergrund">Genauso wichtig ist, was im Hintergrund passiert.</a>
+      </p>
     </div>
   </section>
 
   <!-- Warum mehr als schön ------------------------------------------------ -->
-  <section class="section section--paper">
+  <section class="section section--paper" id="im-hintergrund">
     <div class="content">
       <h2 class="hw-h2" data-split>
         Schön allein bringt keine Kunden.
@@ -541,11 +505,15 @@ const steps = [
           }
         </ul>
       </div>
+      <p class="hw-next" data-reveal>
+        Damit Google und ChatGPT dich richtig einordnen, muss die Seite zu deinem Gewerk passen.
+        <a href="#gewerk">Was Kunden in deiner Branche suchen.</a>
+      </p>
     </div>
   </section>
 
   <!-- Gewerke ----------------------------------------------------------- -->
-  <section class="section section--cream">
+  <section class="section section--cream" id="gewerk">
     <div class="content">
       <h2 class="hw-h2" data-split>
         Für dein Gewerk.
@@ -614,8 +582,52 @@ const steps = [
     </div>
   </section>
 
-  <!-- Herkunft ----------------------------------------------------------- -->
+  <!-- Checkliste -------------------------------------------------------- -->
   <section class="section section--paper">
+    <div class="content">
+      <div class="hw-head">
+        <h2 class="hw-h2" data-split>
+          Was auf deine Website gehört.
+          <span class="h2-sub">Die Checkliste für Handwerksbetriebe</span>
+        </h2>
+        <p class="hw-head__text" data-reveal>
+          Diese zehn Punkte sind bei uns in jeder Handwerker-Website drin. Fehlt einer davon, gehen
+          Anfragen verloren, meistens ohne dass du es je erfährst.
+        </p>
+      </div>
+      <ul class="hw-check" role="list" data-reveal-group>
+        {
+          checklist.map((item) => (
+            <li class:list={['hw-check__item', { 'hw-check__item--img': !!item.img }]}>
+              {item.img ? (
+                <div class="hw-check__media">
+                  <img
+                    src={item.img.src}
+                    width="600"
+                    height={item.img.h}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              ) : (
+                <span class="hw-check__badge" aria-hidden="true">
+                  ✓
+                </span>
+              )}
+              <div class="hw-check__text">
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Herkunft ----------------------------------------------------------- -->
+  <section class="section section--cream">
     <div class="content hw-story">
       <div class="hw-story__photo" data-reveal="clip">
         <div>
@@ -1374,6 +1386,18 @@ const steps = [
     inset-inline-end: 1rem;
     background: rgba(255, 255, 255, 0.85);
     color: #111;
+  }
+  .hw-next {
+    max-inline-size: 44rem;
+    margin: clamp(2rem, 4vw, 3rem) 0 0;
+    font-size: 1.05rem;
+    color: var(--text-muted);
+  }
+  .hw-next a {
+    color: inherit;
+    font-weight: 600;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
   }
   .hw-why__lead {
     max-inline-size: 42rem;
