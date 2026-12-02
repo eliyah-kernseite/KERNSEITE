@@ -39,9 +39,9 @@ export const industries: readonly Industry[] = [
     href: '/branchen/handwerk/',
     label: 'Handwerk',
     title: 'Handwerk',
-    seoTitle: 'Webdesign für Handwerker',
+    seoTitle: 'Website für Handwerksbetriebe erstellen lassen',
     metaDescription:
-      'Website für Handwerksbetriebe: Leistungen verständlich zeigen, regional gefunden werden und Anfragen wie Bewerbungen einfach machen.',
+      'Homepage für Handwerker, die Anrufe und passende Aufträge bringt: Leistungen, Einsatzgebiet und echte Fotos. Ab 1.499 € netto, persönlich betreut.',
     ctaLabel: 'Website fürs Handwerk besprechen',
     argument:
       'Damit Kunden und Bewerber sehen, was dein Betrieb draufhat, und schnell anrufen können.',
@@ -84,6 +84,11 @@ export const industries: readonly Industry[] = [
       'Im ersten Gespräch klären wir, welche Leistungen, Aufträge und Bewerber für deinen Betrieb wirklich zählen.',
     faqs: [
       {
+        question: 'Ich kenne mich mit Websites gar nicht aus. Ist das ein Problem?',
+        answer:
+          'Nein, so geht es den meisten Handwerkern. Du erzählst uns von deinem Betrieb, um Technik, Texte und Google kümmern wir uns. Du siehst früh einen Entwurf und sagst einfach, was dir gefällt und was nicht. Fachbegriffe musst du dafür keine kennen.',
+      },
+      {
         question: 'Was gehört auf die Website eines Handwerksbetriebs?',
         answer:
           'Das Wichtigste sind deine Leistungen, dein Einsatzgebiet und echte Bilder aus deiner Arbeit. Dazu kommen eine kurze Vorstellung des Betriebs, Referenzen, Kontaktwege und bei Bedarf ein Bereich für Bewerber. Wichtig ist, dass Kunden schnell erkennen, ob du für ihr Anliegen der richtige Ansprechpartner bist.',
@@ -107,6 +112,26 @@ export const industries: readonly Industry[] = [
         question: 'Wie kann die Website Anfragen erleichtern?',
         answer:
           'Indem sie die wichtigsten Angaben gleich mit abfragt: Art des Vorhabens, Ort, gewünschter Zeitraum und bei Bedarf Fotos. So weißt du schon vor dem Rückruf, worum es geht, und kannst besser einschätzen, ob der Auftrag passt. Für Kunden ist ein kurzes Formular oft angenehmer als ein Anruf zur falschen Zeit.',
+      },
+      {
+        question: 'Was kostet eine Website für einen Handwerksbetrieb?',
+        answer:
+          'Eine Handwerker-Website mit Startseite, Leistungsseiten, Referenzen, Kontakt und Anfrageformular liegt bei KERNSEITE meist zwischen 1.499 und 5.500 Euro netto. Wo du in diesem Rahmen landest, hängt vor allem davon ab, wie viele Leistungen eine eigene Seite bekommen und ob ein Karrierebereich dazukommt. Nach dem Erstgespräch bekommst du einen festen Preis schriftlich.',
+      },
+      {
+        question: 'Wie lange dauert es, bis die Website meines Betriebs online ist?',
+        answer:
+          'Meist wenige Wochen. Am längsten dauert erfahrungsgemäß das Sammeln von Fotos und Infos aus dem Betrieb, weil im Handwerk tagsüber wenig Zeit dafür ist. Deshalb halten wir deinen Aufwand klein: ein Gespräch, eine kurze Liste mit dem, was wir von dir brauchen, und den Rest erledigen wir.',
+      },
+      {
+        question: 'Muss ich die Texte für meine Handwerker-Website selbst schreiben?',
+        answer:
+          'Nein. Du erzählst uns im Gespräch, was du machst, für wen und wo. Daraus schreiben wir die Texte so, wie deine Kunden suchen und reden, und du gibst sie frei. Fachbegriffe erklären wir dort, wo ein Privatkunde sie nicht kennt.',
+      },
+      {
+        question: 'Kann ich Bilder und Referenzen später selbst ergänzen?',
+        answer:
+          'Ja, wenn du das möchtest. Auf Wunsch richten wir die Website so ein, dass du neue Baustellenfotos, Referenzen oder offene Stellen selbst einstellen kannst, ganz ohne Technikwissen. Alternativ übernehmen wir das im Rahmen der Pflege ab 50 Euro im Monat.',
       },
     ],
   },
@@ -349,9 +374,9 @@ export const industries: readonly Industry[] = [
     href: '/branchen/b2b-mittelstand/',
     label: 'B2B-Mittelstand',
     title: 'B2B-Mittelstand',
-    seoTitle: 'B2B-Webdesign für den Mittelstand',
+    seoTitle: 'B2B-Website für den Mittelstand erstellen lassen',
     metaDescription:
-      'B2B-Website für mittelständische Unternehmen: erklärungsbedürftige Leistungen verständlich darstellen und qualifizierte Anfragen erzeugen.',
+      'B2B-Website für den Mittelstand: erklärungsbedürftige Leistungen verständlich zeigen, Fachkräfte gewinnen und passende Anfragen bekommen. Persönlich betreut.',
     ctaLabel: 'B2B-Website besprechen',
     argument: 'Komplexe Leistungen verständlich machen und qualifizierte Anfragen erzeugen.',
     detailH1: 'B2B-Websites, die komplexe Leistungen verständlich machen.',

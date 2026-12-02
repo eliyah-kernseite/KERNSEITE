@@ -34,6 +34,20 @@ export interface Region {
   /** Text zur passenden Referenz, falls vorhanden. */
   readonly referenceText?: string;
   readonly faqs: readonly FaqItem[];
+  /** Kleine Keyword-Zeile über der H1 (optional). */
+  readonly eyebrow?: string;
+  /** Ausführlicher Textabschnitt (optional). */
+  readonly deepTitle?: string;
+  readonly deepText?: readonly string[];
+  /** Verlinkte Branchen mit eigenem Kurztext je Region (optional). */
+  readonly industriesTitle?: string;
+  readonly industryTeasers?: Readonly<Record<string, string>>;
+  /** Ablauf in Schritten (optional, ohne Nummerierung). */
+  readonly stepsTitle?: string;
+  readonly steps?: readonly { readonly title: string; readonly body: string }[];
+  /** Abschnitt zu Kosten (optional). */
+  readonly costTitle?: string;
+  readonly costText?: string;
 }
 
 export const regions: readonly Region[] = [
@@ -41,9 +55,10 @@ export const regions: readonly Region[] = [
     slug: 'webdesign-wuerzburg',
     href: '/webdesign-wuerzburg/',
     label: 'Webdesign Würzburg',
-    seoTitle: 'Werbeagentur & Webdesign Würzburg',
+    seoTitle: 'Webdesign Würzburg: Homepage erstellen lassen',
     metaDescription:
-      'Deine Digital- und Werbeagentur bei Würzburg: individuelle Websites, SEO und Google-Unternehmensprofil. Persönlich betreut, Termine vor Ort möglich.',
+      'Webdesign in Würzburg: Homepage erstellen lassen beim Webdesigner aus Erlabrunn. Individuelle Websites ab 1.499 €, SEO und Google-Profil, persönlich betreut.',
+    eyebrow: 'Webdesigner und Webagentur in Würzburg',
     h1: 'Webdesign und Werbeagentur für Würzburg.',
     lead: 'KERNSEITE sitzt in Erlabrunn, direkt vor den Toren Würzburgs. Wir entwickeln Websites für Unternehmen aus der Region und kümmern uns darum, dass Kunden aus der Umgebung dich finden.',
     photo: 'standort-wuerzburg',
@@ -71,7 +86,48 @@ export const regions: readonly Region[] = [
     ],
     areaTitle: 'Für Unternehmen aus der ganzen Region',
     areaText:
-      'Wir betreuen Unternehmen in Würzburg und im ganzen Umland: in Erlabrunn, Zellingen, Veitshöchheim, Höchberg, Ochsenfurt, Kitzingen, Karlstadt, Marktheidenfeld und Schweinfurt. Ob Handwerksbetrieb, Praxis, Gastronomie oder Dienstleister: Wir kennen die Region und wissen, wie Kunden hier suchen. Und weil sich vieles digital abstimmen lässt, begleiten wir Projekte genauso gern in ganz Deutschland.',
+      'Wir betreuen Unternehmen in allen Stadtteilen, von der Zellerau bis Versbach und von Heidingsfeld bis Lengfeld, und im ganzen Umland: in Erlabrunn, Zellingen, Veitshöchheim, Höchberg, Ochsenfurt, Kitzingen, Karlstadt, Marktheidenfeld und Schweinfurt. Ob Handwerksbetrieb, Praxis, Gastronomie oder Dienstleister: Wir kennen die Region und wissen, wie Kunden hier suchen. Und weil sich vieles digital abstimmen lässt, begleiten wir Projekte genauso gern in ganz Deutschland.',
+    deepTitle: 'Webdesign, das Anfragen bringt',
+    deepText: [
+      'Für die meisten Betriebe in der Region ist die Website der erste Eindruck. Bevor jemand anruft, will er wissen, wer du bist, was du anbietest und ob du in seiner Nähe arbeitest. Sind diese Fragen in wenigen Sekunden beantwortet, kommt die Anfrage. Wenn nicht, klickt er zum nächsten Anbieter.',
+      'Darum beginnt jedes Projekt bei KERNSEITE mit deinen Kunden: Wonach suchen sie bei Google, welche Fragen stellen sie am Telefon, und was hält sie bisher davon ab, sich zu melden? Daraus entsteht zuerst die Struktur deiner Website, danach kommen die Texte und am Ende die Gestaltung.',
+      'Technisch bauen wir schlanke, schnelle Websites ohne Baukasten und ohne unnötige Plugins. Das hilft bei Google, weil Ladezeit und eine saubere Struktur in die Bewertung einfließen. Und es hilft deinen Besuchern, die unterwegs auf dem Handy nicht warten wollen.',
+    ],
+    industriesTitle: 'Webdesign für Branchen aus der Region',
+    industryTeasers: {
+      handwerk:
+        'Für Handwerksbetriebe aus der Stadt und dem Landkreis: Leistungen, Einsatzgebiet und Kontaktwege, die auf dem Handy funktionieren.',
+      zahnarztpraxen:
+        'Praxis-Websites, die Patienten Sicherheit geben und den Weg zum Termin kurz halten.',
+      'gastronomie-hotels':
+        'Für Restaurants, Weinstuben und Hotels in der Stadt und im Umland, mit Speisekarte, Zimmern und Reservierung.',
+      'lokale-dienstleister':
+        'Für Dienstleister aus der Region, die zeigen wollen, wer hinter dem Angebot steht.',
+      'b2b-mittelstand':
+        'Für mittelständische Unternehmen in Mainfranken, deren Leistungen erklärt werden wollen.',
+    },
+    stepsTitle: 'So läuft dein Projekt mit uns',
+    steps: [
+      {
+        title: 'Kennenlernen vor Ort oder am Telefon',
+        body: 'Wir treffen uns bei dir im Betrieb, in der Stadt oder sprechen am Telefon. Du erzählst, was du vorhast, und wir fragen nach, bis das Ziel klar ist.',
+      },
+      {
+        title: 'Angebot mit festem Preis',
+        body: 'Danach bekommst du ein schriftliches Angebot mit klarem Umfang. Eine Abrechnung nach Stunden ins Blaue gibt es bei uns nicht.',
+      },
+      {
+        title: 'Entwurf und Texte',
+        body: 'Du siehst früh, wie deine Website aussehen wird, und gibst Texte und Gestaltung frei, bevor wir alles umsetzen.',
+      },
+      {
+        title: 'Livegang und Betreuung',
+        body: 'Wir schalten die Website live, reichen sie bei Google ein und bleiben auf Wunsch dein Ansprechpartner für Pflege und Änderungen.',
+      },
+    ],
+    costTitle: 'Was kostet eine Homepage bei uns?',
+    costText:
+      'Eine individuelle Website von KERNSEITE kostet meist zwischen 1.499 und 5.500 Euro netto. Kleinere Betriebe mit wenigen Seiten liegen am unteren Ende, Websites mit vielen Leistungsseiten oder einem Karrierebereich weiter oben. Domain und Hosting kommen separat dazu, die laufende Pflege gibt es ab 50 Euro im Monat. Den genauen Preis legen wir nach dem Kennenlernen schriftlich fest.',
     relatedServices: ['websites', 'seo-geo', 'google'],
     referenceText:
       'Ein Projekt aus der Nachbarschaft: Für Kaya Döner in Himmelstadt führt die Website schnell zu Speisekarte, Angeboten, Anruf und Anfahrt.',
@@ -103,6 +159,26 @@ export const regions: readonly Region[] = [
         question: 'Für welche Branchen arbeitet ihr in der Region?',
         answer:
           'Für Handwerksbetriebe, Praxen, Gastronomie, Hotels, lokale Dienstleister und mittelständische Unternehmen. Ein Beispiel aus dem Umland ist die Website von Kaya Döner in Himmelstadt. Jede Website entsteht individuell für das jeweilige Unternehmen.',
+      },
+      {
+        question: 'Warum eine Webagentur aus der Region?',
+        answer:
+          'Weil du deinen Ansprechpartner persönlich treffen kannst und er die Region kennt. Wer weiß, dass Kunden aus Veitshöchheim, Höchberg oder Kitzingen anders suchen als in der Innenstadt, schreibt bessere Texte für die lokale Suche. Und wenn mal etwas dringend ist, ist der Weg kurz.',
+      },
+      {
+        question: 'Wie lange dauert es, eine Homepage erstellen zu lassen?',
+        answer:
+          'Für eine typische Unternehmenswebsite rechnen wir ab dem Kennenlernen mit einigen Wochen. Die meiste Zeit hängt an Texten, Fotos und Freigaben. Wenn du zügig Rückmeldung gibst, ist deine Website entsprechend früher online.',
+      },
+      {
+        question: 'Wird meine neue Website bei Google in der Region gefunden?',
+        answer:
+          'Wir legen die Grundlage dafür: schnelle Technik, eigene Seiten für deine Leistungen und Orte, passende Titel und Beschreibungen und ein abgestimmtes Google-Unternehmensprofil. Wie weit oben du landest, hängt auch von der Konkurrenz und deinen Bewertungen ab. Einen bestimmten Platz kann seriös niemand versprechen, wir zeigen dir aber offen, woran wir arbeiten.',
+      },
+      {
+        question: 'Übernehmt ihr Inhalte meiner alten Website?',
+        answer:
+          'Ja. Wir schauen uns deine bisherige Website an, übernehmen Inhalte, die noch passen, und leiten alte Adressen sauber auf die neuen Seiten weiter. So geht bei Google nichts verloren, was du dir dort schon aufgebaut hast.',
       },
     ],
   },

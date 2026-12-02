@@ -47,6 +47,8 @@ export interface ProjectWork extends WorkCommon {
   readonly blurbs?: Partial<Record<'home' | 'arbeiten' | 'websites' | 'leistungen', string>>;
   /** Optionaler Seitentitel, falls „Titel: Website-Entwurf“ zu lang wird. */
   readonly seoTitle?: string;
+  /** Eigene Beschreibung für Suchergebnisse (sonst gekürzte tagline). */
+  readonly metaDescription?: string;
   /** Fragen und Antworten zum Projekt (Projektseite). */
   readonly faqs: readonly { readonly question: string; readonly answer: string }[];
   /** Live-Website (href, ggf. Punycode für IDN). */
@@ -106,6 +108,9 @@ const projects: readonly ProjectWork[] = [
     slug: 'southframe-productions',
     href: '/arbeiten/southframe-productions/',
     title: 'Southframe Productions',
+    seoTitle: 'Webdesign-Referenz: Website für Southframe',
+    metaDescription:
+      'Webdesign-Referenz von KERNSEITE: die Website für das Würzburger Videoteam Southframe, mit Filmrolle im Startbildschirm, viel Motion und offenen Preisen.',
     headline: 'Bewegung ab der ersten Sekunde.',
     teaser:
       'Dunkles Design mit viel Bewegung: Die Referenzvideos laufen als gebogene Filmrolle durch den Startbildschirm.',
@@ -180,10 +185,12 @@ const projects: readonly ProjectWork[] = [
     slug: 'babyschlafberatung',
     href: '/arbeiten/babyschlafberatung/',
     title: 'Anna-Lena Korb: Babyschlafberatung',
+    seoTitle: 'Webdesign-Referenz: Website einer Babyschlafberatung',
+    metaDescription:
+      'Webdesign-Referenz von KERNSEITE: eine ruhige, persönliche Website für eine Babyschlafberatung, die Eltern Vertrauen gibt und zum Kennenlernen führt.',
     headline: 'Nähe und Vertrauen von Anfang an.',
     teaser:
       'Ruhige Bildsprache, klar beschriebene Angebote und ein direkter Weg zum Kennenlerngespräch.',
-    seoTitle: 'Babyschlafberatung Anna-Lena Korb: Referenz',
     client: 'Anna-Lena Korb',
     industryLabel: 'Babyschlafberatung',
     category: 'Beratung / Website / Kontaktanfrage',
@@ -266,6 +273,9 @@ const projects: readonly ProjectWork[] = [
     slug: 'kaya-doener-himmelstadt',
     href: '/arbeiten/kaya-doener-himmelstadt/',
     title: 'Kaya Döner Himmelstadt',
+    seoTitle: 'Webdesign-Referenz: Imbiss-Website für Kaya',
+    metaDescription:
+      'Webdesign-Referenz: So entstand die Website für Kaya mit digitaler Speisekarte. Du suchst den Imbiss selbst? Zur Speisekarte auf kaya-doener-himmelstadt.de.',
     headline: 'Appetit auf den ersten Klick.',
     teaser: 'Dunkles Design, digitale Speisekarte und Anrufmöglichkeiten direkt bei den Angeboten.',
     client: 'Kaya Döner Himmelstadt',
@@ -348,6 +358,9 @@ const projects: readonly ProjectWork[] = [
     slug: 'kinderkoerbchen',
     href: '/arbeiten/kinderkoerbchen/',
     title: 'Anna-Lena’s Kinderkörbchen',
+    seoTitle: 'Webdesign-Referenz: Website einer Kindertagespflege',
+    metaDescription:
+      'Webdesign-Referenz von KERNSEITE: eine warme, persönliche Website für eine Kindertagespflege, auf der Eltern zuerst die Betreuungsperson kennenlernen.',
     headline: 'Vertrauen, bevor man sich kennt.',
     teaser: 'Warme Farbwelt und ein persönlicher Einstieg, der die Betreuungsperson vorstellt.',
     client: 'Anna-Lena’s Kinderkörbchen',

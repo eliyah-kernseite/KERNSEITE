@@ -1,0 +1,1933 @@
+---
+/**
+ * Branchenseite Handwerk: eigene, ausgebaute Landingpage.
+ *
+ * Ziel: Suchanfragen wie „Website für Handwerksbetriebe“, „Homepage für
+ * Handwerker“ oder „Handwerker Website erstellen lassen“ abholen und daraus
+ * Anfragen machen. Alle Bewegungen sind reines CSS plus ein kleines Skript
+ * (Reiter, Vorher/Nachher-Regler, mobile Anrufleiste). Bei reduzierter
+ * Bewegung steht alles still und ist sofort lesbar. Die Handy-Szene im
+ * Seitenkopf ist eine beispielhafte Darstellung und als solche beschriftet.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AccentWord from '../../components/AccentWord.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import Marquee from '../../components/home/Marquee.astro';
+import Photo from '../../components/Photo.astro';
+import { getIndustry } from '../../config/industries';
+import { getService, type ServiceKey } from '../../config/services';
+import { activeCompany } from '../../lib/config-validation';
+import { phoneE164 } from '../../config/company';
+import { breadcrumbJsonLd, faqPageJsonLd } from '../../lib/jsonld';
+
+const industry = getIndustry('handwerk')!;
+const c = activeCompany;
+const tel = `tel:${phoneE164(c.phone)}`;
+const contactHref = '/kontakt/#branche=handwerk';
+
+const breadcrumbs = [
+  { name: 'Start', path: '/' },
+  { name: 'Branchen', path: '/branchen/' },
+  { name: industry.label, path: industry.href },
+];
+const related = industry.relatedServices.map((key) => getService(key as ServiceKey));
+
+const trades = [
+  'Elektriker',
+  'Schreiner',
+  'Dachdecker',
+  'Sanitär und Heizung',
+  'Maler',
+  'Fliesenleger',
+  'Zimmerer',
+  'Metallbau',
+  'Garten und Landschaftsbau',
+  'Bodenleger',
+];
+
+const journey = [
+  {
+    title: 'Die Suche',
+    img: {
+      src: '/assets/beispiel/suche-600.webp',
+      h: 954,
+      alt: 'Suchergebnis auf dem Handy: die Beispiel-Schreinerei steht mit 4,9 Sternen ganz oben',
+    },
+    text: 'Jemand tippt „Schreiner Zell am Main“ oder „Dach undicht was tun“ ins Handy. Wer oben steht und gute Bewertungen hat, bekommt den Klick. Ohne eigene Website mit klaren Leistungsseiten taucht dein Betrieb hier kaum auf.',
+  },
+  {
+    title: 'Der erste Blick',
+    img: {
+      src: '/assets/beispiel/neu-handy-start-600.webp',
+      h: 985,
+      alt: 'Startseite der Beispiel-Schreinerei auf dem Handy mit Küchenfoto und Anrufknopf',
+    },
+    text: 'Wenige Sekunden entscheiden, ob jemand bleibt. Lädt die Seite langsam oder wirkt sie veraltet, ist er schon beim nächsten Betrieb.',
+  },
+  {
+    title: 'Die Prüfung',
+    img: {
+      src: '/assets/beispiel/neu-handy-bewertungen-600.webp',
+      h: 1465,
+      alt: 'Bewertungen von Kunden auf der Beispiel-Website',
+    },
+    text: 'Echte Fotos, Bewertungen, das Einsatzgebiet und ein Gesicht zum Namen. Hier entsteht das Vertrauen, das am Ende den Ausschlag gibt.',
+  },
+  {
+    title: 'Der Anruf',
+    img: {
+      src: '/assets/beispiel/sperrbildschirm-600.webp',
+      h: 937,
+      alt: 'Sperrbildschirm mit Benachrichtigungen über neue Anfragen und einen Rückrufwunsch',
+    },
+    text: 'Ein Tipp auf die Nummer oder ein kurzes Formular mit Foto vom Schaden. Je leichter dieser Schritt ist, desto mehr Anfragen kommen bei dir an.',
+  },
+];
+
+const checklist: { title: string; text: string; img?: { src: string; h: number } }[] = [
+  {
+    title: 'Telefonnummer zum Antippen',
+    img: { src: '/assets/beispiel/neu-handy-start-600.webp', h: 985 },
+    text: 'Auf dem Handy ganz oben und auf jeder Seite. Wer einen Wasserschaden hat, will anrufen und nicht lange suchen.',
+  },
+  {
+    title: 'Eine Seite je Leistung',
+    img: { src: '/assets/beispiel/neu-handy-leistungen-600.webp', h: 1140 },
+    text: 'Badsanierung, Heizungstausch, Dachfenster: Jede wichtige Leistung bekommt eine eigene Seite. So findet Google dich auch für genau diese Suche.',
+  },
+  {
+    title: 'Dein Einsatzgebiet',
+    img: { src: '/assets/beispiel/neu-handy-gebiet-600.webp', h: 786 },
+    text: 'Orte und Landkreise klar benennen. Dann weiß der Kunde aus Karlstadt sofort, dass du auch zu ihm kommst.',
+  },
+  {
+    title: 'Echte Fotos von der Baustelle',
+    text: 'Bilder von deinen Arbeiten und deinem Team wirken stärker als jedes Stockfoto. Vorher und nachher zeigt am deutlichsten, was du kannst.',
+  },
+  {
+    title: 'Bewertungen und Stimmen',
+    img: { src: '/assets/beispiel/neu-handy-bewertungen-600.webp', h: 1465 },
+    text: 'Ehrliche Rückmeldungen zufriedener Kunden und ein gepflegtes Google-Profil überzeugen Leute, die dich noch nicht kennen.',
+  },
+  {
+    title: 'Anfrage mit Foto',
+    img: { src: '/assets/beispiel/neu-handy-anfrage-600.webp', h: 797 },
+    text: 'Art des Auftrags, Ort, Wunschtermin und ein Bild vom Problem. So weißt du vor dem Rückruf, ob der Auftrag zu dir passt.',
+  },
+  {
+    title: 'Ein Bereich für Bewerber',
+    text: 'Offene Stellen, Einblicke ins Team und eine Bewerbung in zwei Minuten, auch ohne Anschreiben. Fachkräfte schauen sich deine Website an, bevor sie sich melden.',
+  },
+  {
+    title: 'Schnell auf dem Handy',
+    text: 'Viele suchen unterwegs nach einem Handwerker. Deine Seite lädt dort sofort und lässt sich bequem mit dem Daumen bedienen.',
+  },
+  {
+    title: 'Notdienst gut sichtbar',
+    text: 'Wenn du einen Notdienst anbietest, gehört er nach oben: mit Zeiten, Einsatzgebiet und direkter Nummer.',
+  },
+  {
+    title: 'Rechtlich sauber',
+    text: 'Vollständiges Impressum, eine ehrliche Datenschutzerklärung und Formulare, die nur abfragen, was du wirklich brauchst.',
+  },
+];
+
+const tradeTabs = [
+  {
+    id: 'elektriker',
+    photo: 'gewerk-elektriker',
+    photoAlt: 'Elektriker mit Helm arbeitet an einem Verteilerkasten',
+    label: 'Elektriker',
+    lead: 'Kunden suchen oft mit einem konkreten Anliegen: Die Sicherung fliegt raus, eine Wallbox soll in die Garage oder das Haus bekommt Smart Home.',
+    points: [
+      'Eigene Seiten für Wallbox, Photovoltaik-Anschluss und E-Check',
+      'Notdienst mit Zeiten und direkter Nummer ganz oben',
+      'Gewerbekunden und Hausverwaltungen einen eigenen Einstieg geben',
+    ],
+    searches: ['Elektriker in der Nähe', 'Wallbox installieren lassen', 'E-Check Kosten'],
+  },
+  {
+    id: 'shk',
+    photo: 'gewerk-shk',
+    photoAlt: 'Helles Badezimmer mit freistehender Wanne',
+    label: 'Sanitär und Heizung',
+    lead: 'Heizungstausch und Badsanierung sind große Entscheidungen. Kunden wollen vorher verstehen, was auf sie zukommt und was es ungefähr kostet.',
+    points: [
+      'Den Ablauf einer Badsanierung Schritt für Schritt erklären',
+      'Hinweise zu Förderungen mit Verweis auf die offiziellen Stellen',
+      'Anfrageformular mit Fotos von Bad oder alter Heizung',
+    ],
+    searches: ['Heizung tauschen', 'Badsanierung Kosten', 'Wärmepumpe Installateur'],
+  },
+  {
+    id: 'dach',
+    photo: 'gewerk-dach',
+    photoAlt: 'Modernes Einfamilienhaus mit Holzfassade und Flachdach',
+    label: 'Dachdecker',
+    lead: 'Nach einem Sturm zählt jede Stunde. Bei einer Dachsanierung zählt dagegen das Vertrauen, das über Wochen tragen muss.',
+    points: [
+      'Sturmschaden und Notreparatur als eigene, schnell erreichbare Seite',
+      'Referenzen mit Fotos von vorher und nachher',
+      'Dachfenster, Dämmung und Flachdach jeweils verständlich erklärt',
+    ],
+    searches: ['Dachdecker Notdienst', 'Dach sanieren Kosten', 'Dachfenster einbauen'],
+  },
+  {
+    id: 'schreiner',
+    photo: 'gewerk-schreiner',
+    photoAlt: 'Schreiner zeichnet einen Plan auf Papier',
+    label: 'Schreiner',
+    lead: 'Maßarbeit verkauft sich über Bilder. Eine starke Galerie ist hier dein wichtigstes Werkzeug, gleich nach dem Hobel.',
+    points: [
+      'Projektgalerie, sortiert nach Raum oder Möbelart',
+      'Den Weg vom Aufmaß bis zur Montage zeigen',
+      'Anfrage mit Maßen, Wunschmaterial und Skizze',
+    ],
+    searches: ['Schreiner Einbauschrank', 'Küche nach Maß', 'Treppe renovieren'],
+  },
+  {
+    id: 'maler',
+    photo: 'gewerk-maler',
+    photoAlt: 'Frisch gestrichenes Arbeitszimmer mit grüner Wand',
+    label: 'Maler und Fliesenleger',
+    lead: 'Farbe und Fliese sind Geschmackssache. Kunden wollen sehen, wie fertige Räume bei anderen aussehen, bevor sie dich anrufen.',
+    points: [
+      'Vorher und nachher als Bildvergleich',
+      'Angebote für Privatkunden und Hausverwaltungen getrennt zeigen',
+      'Klare Angaben zu Einsatzgebiet und Vorlaufzeit',
+    ],
+    searches: ['Maler Wohnung streichen', 'Fliesenleger Bad', 'Fassade streichen Kosten'],
+  },
+  {
+    id: 'galabau',
+    photo: 'gewerk-galabau',
+    photoAlt: 'Gartenschaufel in frischer Erde mit Pflanzen',
+    label: 'Garten und Landschaftsbau',
+    lead: 'Gärten verändern sich mit den Jahreszeiten. Deine Website darf das zeigen und Kunden sagen, wann sie am besten anfragen.',
+    points: [
+      'Projekte mit Bildern aus mehreren Jahreszeiten',
+      'Pflegeverträge und Winterdienst als eigene Angebote',
+      'Saisonale Hinweise, wann sich eine Anfrage lohnt',
+    ],
+    searches: ['Gartenbau Firma', 'Pflasterarbeiten', 'Gartenpflege Vertrag'],
+  },
+];
+
+const why = [
+  {
+    chip: 'SEO',
+    title: 'Google versteht, was du machst',
+    text: 'SEO heißt: Google weiß genau, welche Arbeiten du anbietest und in welchen Orten. Wer dann „Schreiner Zell am Main“ sucht, landet bei dir und nicht beim Nachbarn.',
+  },
+  {
+    chip: 'GEO',
+    title: 'ChatGPT nennt deinen Namen',
+    text: 'Immer mehr Leute fragen eine KI, wenn sie einen Handwerker suchen. GEO sorgt dafür, dass deine Firma in der Antwort vorkommt.',
+  },
+  {
+    chip: 'Tempo',
+    title: 'Lädt sofort, auch mit schlechtem Netz',
+    text: 'Wer auf der Baustelle oder im Dorf drei Sekunden warten muss, ruft den Nächsten an. Unsere Seiten sind in unter einer Sekunde da.',
+  },
+  {
+    chip: 'Ruhe',
+    title: 'Du kümmerst dich um dein Handwerk',
+    text: 'Technik, Updates, Sicherheit und Google-Profil übernehmen wir. Bei dir kommen die Anfragen an.',
+  },
+];
+
+const steps = [
+  {
+    title: 'Erstgespräch',
+    text: 'Wir reden über deinen Betrieb, die Aufträge, die du dir wünschst, und dein Einsatzgebiet. Am Telefon oder bei dir vor Ort. Auskennen musst du dich mit Websites nicht.',
+  },
+  {
+    title: 'Entwurf',
+    text: 'Du siehst früh einen Entwurf deiner Startseite und entscheidest am echten Bild, nicht an einer Beschreibung.',
+  },
+  {
+    title: 'Texte und Fotos',
+    text: 'Die Texte schreiben wir mit dir. Für Fotos sagen wir dir, worauf es ankommt, oder planen einen Fototermin.',
+  },
+  {
+    title: 'Online und gefunden',
+    text: 'Die Website geht live, auf Wunsch richten wir dein Google-Unternehmensprofil gleich mit ein.',
+  },
+];
+---
+
+<BaseLayout
+  title={industry.seoTitle}
+  description={industry.metaDescription}
+  jsonLd={[breadcrumbJsonLd(breadcrumbs), faqPageJsonLd(industry.faqs)]}
+>
+  <!-- Seitenkopf --------------------------------------------------------- -->
+  <header class="hw-hero section--paper" data-hw-hero>
+    <div class="hw-hero__glow" aria-hidden="true"></div>
+    <div class="content hw-hero__grid">
+      <div class="hw-hero__copy">
+        <Breadcrumbs items={breadcrumbs} />
+        <h1 class="hw-hero__title" data-split>
+          <span class="h1-eyebrow">Website für Handwerksbetriebe</span>
+          Mehr <AccentWord>Aufträge</AccentWord> für dein Handwerk.
+        </h1>
+        <p class="lead hw-hero__lead" data-reveal>
+          Wer einen Handwerker braucht, sucht bei Google, vergleicht ein paar Betriebe und ruft dort
+          an, wo er sich gut aufgehoben fühlt. Wir bauen Websites, mit denen das bei dir passiert.
+        </p>
+        <div class="hw-hero__actions" data-reveal>
+          <a class="btn btn--primary btn--lg" href={contactHref} data-magnetic
+            >Unverbindlich anfragen <span aria-hidden="true">↗</span></a
+          >
+          <a class="btn btn--secondary btn--lg" href={tel}>Anrufen: {c.phone}</a>
+        </div>
+        <ul class="hw-hero__facts" role="list" data-reveal-group>
+          <li>Gegründet von einem ehemaligen Handwerker</li>
+          <li>Ab 1.499 € netto, fester Preis im Angebot</li>
+          <li>Persönlich betreut aus dem Raum Würzburg</li>
+        </ul>
+      </div>
+
+      <figure class="hw-phone-wrap" data-reveal="scale">
+        <div class="hw-phone" aria-hidden="true" data-tilt>
+          <span class="hw-phone__key hw-phone__key--a"></span>
+          <span class="hw-phone__key hw-phone__key--b"></span>
+          <span class="hw-phone__key hw-phone__key--c"></span>
+          <div class="hw-phone__screen">
+            <img
+              class="hw-phone__site"
+              src="/assets/beispiel/neu-handy-600.webp"
+              width="600"
+              height="4615"
+              alt=""
+              decoding="async"
+              fetchpriority="high"
+            />
+            <span class="hw-phone__status"
+              ><b>9:41</b><img
+                src="/assets/beispiel/ios-status.svg"
+                width="80"
+                height="14"
+                alt=""
+              /></span
+            >
+            <span class="hw-phone__island"></span>
+            <span class="hw-phone__shine"></span>
+          </div>
+          <span class="hw-note hw-note--a">
+            <img
+              class="hw-note__icon"
+              src="/assets/beispiel/lindauer-logo.svg"
+              width="64"
+              height="64"
+              alt=""
+            />
+            <span><b>Neue Anfrage über die Website</b>Küche in Veitshöchheim, 2 Fotos</span>
+            <small>jetzt</small>
+          </span>
+          <span class="hw-note hw-note--b">
+            <img
+              class="hw-note__icon"
+              src="/assets/beispiel/lindauer-logo.svg"
+              width="64"
+              height="64"
+              alt=""
+            />
+            <span><b>Rückruf gewünscht</b>Einbauschrank, Zell am Main</span>
+            <small>4 Min.</small>
+          </span>
+        </div>
+        <figcaption class="hw-phone__caption">
+          Beispiel: Website einer erfundenen Schreinerei
+        </figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <Marquee items={trades} />
+
+  <!-- Weg des Kunden ------------------------------------------------------ -->
+  <section class="section section--cream">
+    <div class="content">
+      <h2 class="hw-h2" data-split>
+        Vom Suchen zum Anruf.
+        <span class="h2-sub">So entscheidet ein Kunde, welchen Handwerker er beauftragt</span>
+      </h2>
+      <ol class="hw-journey" role="list" data-reveal-group>
+        {
+          journey.map((j) => (
+            <li class="hw-journey__item">
+              <div class="hw-journey__media">
+                <img
+                  src={j.img.src}
+                  width="600"
+                  height={j.img.h}
+                  alt={j.img.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <h3>{j.title}</h3>
+              <p>{j.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="hw-hint">Alle Bilder zeigen eine erfundene Beispiel-Schreinerei.</p>
+      <p class="hw-next" data-reveal>
+        An jeder dieser Stellen springen Kunden ab, wenn die Website nicht mitspielt.
+        <a href="#vorher-nachher">Wie groß der Unterschied ist, siehst du hier.</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Vorher / Nachher -------------------------------------------------- -->
+  <section class="section section--surface" id="vorher-nachher">
+    <div class="content">
+      <h2 class="hw-h2" data-split>
+        Vorher. Nachher.
+        <span class="h2-sub">Dieselbe Schreinerei, zwei Websites</span>
+      </h2>
+      <div class="hw-ba" data-hw-ba data-reveal="scale">
+        <div class="hw-ba__bar" aria-hidden="true">
+          <i></i><i></i><i></i><span>Beispiel-Website einer Schreinerei</span>
+        </div>
+        <div class="hw-ba__view">
+          <img
+            class="hw-ba__img"
+            src="/assets/beispiel/alt-desktop-1440.webp"
+            srcset="/assets/beispiel/alt-desktop-960.webp 960w, /assets/beispiel/alt-desktop-1440.webp 1440w"
+            sizes="(min-width: 80rem) 1200px, 94vw"
+            width="1440"
+            height="900"
+            alt="Vorher: veraltete Website mit Lauftext, Besucherzähler, verpixeltem Foto und langem Fließtext ohne Telefonnummer"
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            class="hw-ba__img hw-ba__img--new"
+            src="/assets/beispiel/neu-desktop-1440.webp"
+            srcset="/assets/beispiel/neu-desktop-960.webp 960w, /assets/beispiel/neu-desktop-1440.webp 1440w"
+            sizes="(min-width: 80rem) 1200px, 94vw"
+            width="1440"
+            height="900"
+            alt="Nachher: moderne Website mit großem Küchenfoto, klarer Überschrift, Anrufknopf und Google-Bewertung"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="hw-ba__handle" aria-hidden="true"><span>‹ ›</span></span>
+          <label class="hw-ba__label">
+            <span class="visually-hidden">Vergleich verschieben: links vorher, rechts nachher</span>
+            <input class="hw-ba__range" type="range" min="0" max="100" value="50" />
+          </label>
+          <span class="hw-ba__tag hw-ba__tag--old" aria-hidden="true">Vorher</span>
+          <span class="hw-ba__tag hw-ba__tag--new" aria-hidden="true">Nachher</span>
+        </div>
+      </div>
+      <ul class="hw-ba__notes" role="list" data-reveal-group>
+        <li>
+          <h3>Sagt sofort, worum es geht</h3>
+          <p>
+            Oben steht „Küchen und Möbel nach Maß“ und kein „Herzlich Willkommen“. Der Kunde weiß in
+            einer Sekunde, ob er richtig ist.
+          </p>
+        </li>
+        <li>
+          <h3>Anrufen mit einem Tipp</h3>
+          <p>Vorher stand die Nummer im Impressum. Jetzt ist der Anrufknopf immer oben rechts.</p>
+        </li>
+        <li>
+          <h3>Echte Fotos, echtes Vertrauen</h3>
+          <p>Große Bilder der eigenen Arbeit und die Google-Bewertung direkt im ersten Blick.</p>
+        </li>
+      </ul>
+      <p class="hw-next" data-reveal>
+        Das ist der Teil, den man sieht.
+        <a href="#im-hintergrund">Genauso wichtig ist, was im Hintergrund passiert.</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Warum mehr als schön ------------------------------------------------ -->
+  <section class="section section--paper" id="im-hintergrund">
+    <div class="content">
+      <h2 class="hw-h2" data-split>
+        Schön allein bringt keine Kunden.
+        <span class="h2-sub">Was eine gute Website im Hintergrund leistet</span>
+      </h2>
+      <p class="hw-why__lead" data-reveal>
+        Eine Website hat zwei Seiten. Die eine sieht dein Kunde. Die andere lesen Google und
+        ChatGPT, und die entscheidet, ob dich überhaupt jemand findet.
+      </p>
+      <div class="hw-why">
+        <div class="hw-why__visual" data-reveal="scale">
+          <span class="hw-why__tag">Das sieht dein Kunde</span>
+          <figure class="hw-why__front">
+            <img
+              src="/assets/beispiel/neu-handy-start-600.webp"
+              width="600"
+              height="985"
+              alt="Startseite der Beispiel-Schreinerei auf dem Handy"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <div class="hw-why__back on-dark">
+            <span class="hw-why__tag hw-why__tag--light">Das lesen Google und ChatGPT</span>
+            <div class="hw-why__result">
+              <img src="/assets/beispiel/lindauer-logo.svg" width="64" height="64" alt="" />
+              <div>
+                <b>Schreinerei Lindauer</b>
+                <span class="hw-why__stars">4,9 ★★★★★ (38 Bewertungen)</span>
+                <span>Küchen, Einbauschränke und Bäder · Zell am Main</span>
+              </div>
+            </div>
+            <p class="hw-why__ask">
+              Wer baut mir einen Einbauschrank in der Nähe von Zell am Main?
+            </p>
+            <p class="hw-why__answer">
+              Eine gute Adresse ist die <b>Schreinerei Lindauer</b>. Sie fertigt Einbauschränke nach
+              Maß, hat 4,9 Sterne bei Google und ist per Telefon direkt erreichbar.
+            </p>
+          </div>
+        </div>
+        <ul class="hw-why__list" role="list" data-reveal-group>
+          {
+            why.map((w) => (
+              <li>
+                <span class="hw-why__chip">{w.chip}</span>
+                <h3>{w.title}</h3>
+                <p>{w.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <p class="hw-next" data-reveal>
+        Damit Google und ChatGPT dich richtig einordnen, muss die Seite zu deinem Gewerk passen.
+        <a href="#gewerk">Was Kunden in deiner Branche suchen.</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Gewerke ----------------------------------------------------------- -->
+  <section class="section section--cream" id="gewerk">
+    <div class="content">
+      <h2 class="hw-h2" data-split>
+        Für dein Gewerk.
+        <span class="h2-sub">Was Kunden in deiner Branche suchen</span>
+      </h2>
+      <div class="hw-tabs" data-hw-tabs>
+        <div class="hw-tabs__list" role="tablist" aria-label="Gewerk auswählen" hidden>
+          {
+            tradeTabs.map((t, i) => (
+              <button
+                class="hw-tabs__tab"
+                type="button"
+                role="tab"
+                id={`tab-${t.id}`}
+                aria-controls={`panel-${t.id}`}
+                aria-selected={i === 0 ? 'true' : 'false'}
+                tabindex={i === 0 ? 0 : -1}
+              >
+                {t.label}
+              </button>
+            ))
+          }
+        </div>
+        {
+          tradeTabs.map((t) => (
+            <div
+              class="hw-tabs__panel"
+              role="tabpanel"
+              id={`panel-${t.id}`}
+              aria-labelledby={`tab-${t.id}`}
+            >
+              <img
+                class="hw-tabs__photo"
+                src={`/assets/beispiel/${t.photo}-640.webp`}
+                srcset={`/assets/beispiel/${t.photo}-640.webp 640w, /assets/beispiel/${t.photo}-960.webp 960w`}
+                sizes="(min-width: 64rem) 40vw, 92vw"
+                width="960"
+                height="720"
+                alt={t.photoAlt}
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="hw-tabs__body">
+                <h3 class="hw-tabs__name">{t.label}</h3>
+                <p class="hw-tabs__lead">{t.lead}</p>
+                <ul class="hw-tabs__points" role="list">
+                  {t.points.map((p) => (
+                    <li>{p}</li>
+                  ))}
+                </ul>
+                <p class="hw-tabs__label">Typische Suchen deiner Kunden</p>
+                <ul class="hw-tabs__chips" role="list">
+                  {t.searches.map((s) => (
+                    <li>{s}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+      <p class="hw-tabs__more" data-reveal>
+        Dein Gewerk ist nicht dabei? Zimmerer, Metallbauer, Bodenleger und Fensterbauer haben ganz
+        ähnliche Fragen. <a href={contactHref}>Erzähl uns von deinem Betrieb.</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Checkliste -------------------------------------------------------- -->
+  <section class="section section--paper">
+    <div class="content">
+      <div class="hw-head">
+        <h2 class="hw-h2" data-split>
+          Was auf deine Website gehört.
+          <span class="h2-sub">Die Checkliste für Handwerksbetriebe</span>
+        </h2>
+        <p class="hw-head__text" data-reveal>
+          Diese zehn Punkte sind bei uns in jeder Handwerker-Website drin. Fehlt einer davon, gehen
+          Anfragen verloren, meistens ohne dass du es je erfährst.
+        </p>
+      </div>
+      <ul class="hw-check" role="list" data-reveal-group>
+        {
+          checklist.map((item) => (
+            <li class:list={['hw-check__item', { 'hw-check__item--img': !!item.img }]}>
+              {item.img ? (
+                <div class="hw-check__media">
+                  <img
+                    src={item.img.src}
+                    width="600"
+                    height={item.img.h}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              ) : (
+                <span class="hw-check__badge" aria-hidden="true">
+                  ✓
+                </span>
+              )}
+              <div class="hw-check__text">
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Herkunft ----------------------------------------------------------- -->
+  <section class="section section--cream">
+    <div class="content hw-story">
+      <div class="hw-story__photo" data-reveal="clip">
+        <div>
+          <Photo
+            photo="werkbank-lampen"
+            ratio="4x3"
+            sizes="(min-width: 64rem) 45vw, 100vw"
+            blend="edges"
+          />
+        </div>
+      </div>
+      <div class="hw-story__text">
+        <h2 class="hw-h2" data-split>Selbst im Handwerk gestanden.</h2>
+        <p class="lead" data-scrub>
+          Eliyah Korb hat selbst als Handwerker gearbeitet und bei seinem damaligen Chef erlebt, wie
+          schwer es in ruhigen Phasen ist, an Aufträge zu kommen.
+        </p>
+        <p data-reveal>
+          Deshalb weiß er, was ein Betrieb von seiner Website wirklich braucht: Anrufe, Aufträge,
+          die passen, und Bewerber. Du redest mit jemandem, der deine Sprache spricht und weiß, dass
+          du tagsüber auf der Baustelle stehst und nicht am Schreibtisch.
+        </p>
+        <a class="link-arrow" href="/agentur/" data-reveal
+          >Mehr über Eliyah <span class="arrow" aria-hidden="true">→</span></a
+        >
+      </div>
+    </div>
+  </section>
+
+  <!-- Preis und Ablauf -------------------------------------------------- -->
+  <section class="section section--dark on-dark hw-price">
+    <div class="content hw-price__grid">
+      <div class="hw-price__box" data-reveal>
+        <h2 class="hw-h2">
+          Was es kostet.
+          <span class="h2-sub">Website für Handwerker zum festen Preis</span>
+        </h2>
+        <p class="hw-price__num" aria-label="1.499 bis 5.500 Euro netto">
+          <span class="hw-price__from">ab</span>
+          <span>1.499</span> €
+        </p>
+        <p class="hw-price__text">
+          Die meisten Handwerker-Websites liegen zwischen 1.499 und 5.500 € netto, je nachdem wie
+          viele Leistungen eine eigene Seite bekommen. Den festen Preis bekommst du nach dem
+          Erstgespräch schriftlich. Pflege gibt es auf Wunsch ab 50 € im Monat.
+        </p>
+        <a class="btn btn--primary btn--lg" href={contactHref} data-magnetic
+          >Preis für meinen Betrieb erfahren <span aria-hidden="true">↗</span></a
+        >
+        <p class="hw-price__region">
+          Persönliche Termine im Raum Würzburg sind gern möglich.{' '}
+          <a href="/webdesign-wuerzburg/">Webdesign in Würzburg</a>
+        </p>
+      </div>
+      <div>
+        <h2 class="hw-h2" data-split>Wie es läuft.</h2>
+        <ol class="hw-steps" role="list" data-reveal-group>
+          {
+            steps.map((s) => (
+              <li class="hw-steps__item">
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+        <a class="link-arrow" href="/prozess/" data-reveal
+          >Den ganzen Ablauf ansehen <span class="arrow" aria-hidden="true">→</span></a
+        >
+      </div>
+    </div>
+  </section>
+
+  <!-- Passende Leistungen ------------------------------------------------ -->
+  <section class="section section--paper">
+    <div class="content">
+      <h2 class="hw-h2" data-split>Das bringt dich weiter.</h2>
+      <ul class="hw-rel" role="list" data-reveal-group>
+        {
+          related.map((r) => (
+            <li class="hw-rel__item" data-spotlight>
+              <a class="hw-rel__name" href={r.href}>
+                {r.cardTitle}
+              </a>
+              <p>{industry.relatedTeasers[r.key] ?? r.teaser}</p>
+              <span class="hw-rel__go" aria-hidden="true">
+                →
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <FaqSection items={industry.faqs} title={['Fragen von', 'Handwerkern.']} variant="cream" />
+
+  <CtaBanner
+    title={industry.ctaTitle}
+    text={industry.ctaText}
+    ctaLabel={industry.ctaLabel}
+    ctaHref={contactHref}
+    secondaryLabel={c.phone}
+    secondaryHref={tel}
+  />
+
+  <!-- Mobile Anrufleiste ------------------------------------------------- -->
+  <div class="hw-bar" data-hw-bar>
+    <a class="hw-bar__btn hw-bar__btn--call" href={tel}>Anrufen</a>
+    <a class="hw-bar__btn" href={contactHref}>Anfrage senden</a>
+  </div>
+</BaseLayout>
+
+<script>
+  /* Reiter für die Gewerke: ohne JavaScript stehen alle Inhalte untereinander. */
+  for (const root of document.querySelectorAll<HTMLElement>('[data-hw-tabs]')) {
+    const list = root.querySelector<HTMLElement>('[role="tablist"]');
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+    if (!list || !tabs.length) continue;
+    list.hidden = false;
+    root.classList.add('is-tabs');
+    const select = (i: number, focus = false): void => {
+      tabs.forEach((t, j) => {
+        const on = i === j;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        panels[j].hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(i));
+      t.addEventListener('keydown', (e) => {
+        const k = e.key;
+        if (k === 'ArrowRight' || k === 'ArrowDown') select((i + 1) % tabs.length, true);
+        else if (k === 'ArrowLeft' || k === 'ArrowUp')
+          select((i - 1 + tabs.length) % tabs.length, true);
+        else if (k === 'Home') select(0, true);
+        else if (k === 'End') select(tabs.length - 1, true);
+        else return;
+        e.preventDefault();
+      });
+    });
+    select(0);
+  }
+
+  /* Vorher/Nachher-Regler. */
+  for (const ba of document.querySelectorAll<HTMLElement>('[data-hw-ba]')) {
+    const range = ba.querySelector<HTMLInputElement>('input[type="range"]');
+    if (!range) continue;
+    const set = (): void => ba.style.setProperty('--pos', `${range.value}%`);
+    range.addEventListener('input', set);
+    set();
+    // Beim ersten Hereinscrollen einmal von der alten zur neuen Seite wischen.
+    const calm = !document.documentElement.classList.contains('has-motion');
+    if (!calm && 'IntersectionObserver' in window) {
+      range.value = '100';
+      set();
+      let touched = false;
+      range.addEventListener('pointerdown', () => (touched = true), { once: true });
+      const io = new IntersectionObserver(
+        ([e]) => {
+          if (!e.isIntersecting) return;
+          io.disconnect();
+          const from = 100;
+          const to = 8;
+          const start = performance.now() + 700;
+          const step = (now: number): void => {
+            if (touched) return;
+            const t = Math.min(1, Math.max(0, (now - start) / 2200));
+            const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            range.value = String(Math.round(from + (to - from) * eased));
+            set();
+            if (t < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        },
+        { threshold: 0.5 },
+      );
+      io.observe(ba);
+    }
+  }
+
+  /* Anrufleiste auf dem Handy erscheint, sobald der Seitenkopf verlassen ist,
+     und verschwindet wieder im Abschlussbereich. */
+  const bar = document.querySelector<HTMLElement>('[data-hw-bar]');
+  const hero = document.querySelector<HTMLElement>('[data-hw-hero]');
+  const end = document.querySelector<HTMLElement>('.cta');
+  if (bar && hero && 'IntersectionObserver' in window) {
+    let pastHero = false;
+    let atEnd = false;
+    const paint = (): void => {
+      bar.classList.toggle('is-on', pastHero && !atEnd);
+    };
+    new IntersectionObserver(([e]) => {
+      pastHero = !e.isIntersecting && e.boundingClientRect.top < 0;
+      paint();
+    }).observe(hero);
+    if (end)
+      new IntersectionObserver(([e]) => {
+        atEnd = e.isIntersecting;
+        paint();
+      }).observe(end);
+  }
+</script>
+
+<style>
+  /* --- Seitenkopf ------------------------------------------------------- */
+  .hw-hero {
+    position: relative;
+    overflow: clip;
+    padding-block: calc(var(--header-h, 4.5rem) + clamp(1rem, 2.5vw, 2rem)) clamp(3rem, 7vw, 5rem);
+  }
+  .hw-hero__glow {
+    position: absolute;
+    inset: -20% -10% auto auto;
+    inline-size: 60vw;
+    aspect-ratio: 1;
+    background: radial-gradient(closest-side, rgba(0, 227, 242, 0.14), transparent 70%);
+    pointer-events: none;
+  }
+  .hw-hero__grid {
+    position: relative;
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: center;
+  }
+  .hw-hero__copy {
+    display: grid;
+    gap: clamp(1.25rem, 2.5vw, 1.75rem);
+    justify-items: start;
+  }
+  .hw-hero__title {
+    font-size: var(--fs-hero);
+    line-height: var(--lh-hero);
+    letter-spacing: var(--track-hero);
+    max-width: min(13ch, 100%);
+  }
+  .hw-hero__lead {
+    max-width: min(46ch, 100%);
+    color: var(--text-muted);
+  }
+  .hw-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .hw-hero__facts {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.55rem;
+    font-size: var(--fs-small);
+    color: var(--text-muted);
+  }
+  .hw-hero__facts li {
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
+  }
+  .hw-hero__facts li::before {
+    content: '✓';
+    color: var(--ks-cyan);
+    font-weight: 700;
+  }
+
+  /* Handy-Szene: echtes Smartphone, darin scrollt die Beispiel-Website. */
+  .hw-phone-wrap {
+    margin: 0;
+    justify-self: center;
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+  }
+  .hw-phone {
+    position: relative;
+    inline-size: min(340px, 72vw);
+    aspect-ratio: 9 / 19.3;
+    padding: 11px;
+    border-radius: 3.4rem;
+    background: linear-gradient(
+      145deg,
+      #5b6066 0%,
+      #2b2f34 18%,
+      #1a1c1f 50%,
+      #34383d 82%,
+      #6a6f75 100%
+    );
+    box-shadow:
+      inset 0 0 0 1.5px rgba(255, 255, 255, 0.18),
+      inset 0 0 0 5px #0d0e10,
+      0 50px 90px -20px rgba(0, 0, 0, 0.75),
+      0 0 140px rgba(0, 227, 242, 0.1);
+  }
+  .hw-phone__key {
+    position: absolute;
+    inline-size: 4px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #3a3e43, #6a6f75);
+  }
+  .hw-phone__key--a {
+    inset-inline-start: -3px;
+    inset-block-start: 18%;
+    block-size: 7%;
+  }
+  .hw-phone__key--b {
+    inset-inline-start: -3px;
+    inset-block-start: 28%;
+    block-size: 11%;
+  }
+  .hw-phone__key--c {
+    inset-inline-end: -3px;
+    inset-block-start: 25%;
+    block-size: 14%;
+  }
+  .hw-phone__screen {
+    position: relative;
+    block-size: 100%;
+    overflow: hidden;
+    border-radius: 2.75rem;
+    background: #f5f0e8;
+    container-type: size;
+  }
+  .hw-phone__site {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    margin-block-start: 2.6rem;
+  }
+  html.has-motion .hw-phone__site {
+    animation: hw-scroll 26s cubic-bezier(0.65, 0, 0.35, 1) 1.2s infinite;
+  }
+  @keyframes hw-scroll {
+    0%,
+    8% {
+      transform: translateY(0);
+    }
+    30%,
+    38% {
+      transform: translateY(calc(-28% + 30cqh));
+    }
+    60%,
+    68% {
+      transform: translateY(calc(-100% + 100cqh - 2.6rem));
+    }
+    92%,
+    100% {
+      transform: translateY(0);
+    }
+  }
+  .hw-phone__status {
+    position: absolute;
+    inset: 0 0 auto;
+    block-size: 2.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.4rem 1.6rem 0;
+    background: #f5f0e8;
+    color: #1d1b16;
+    font: 600 0.8rem/1 var(--font-body);
+  }
+  .hw-phone__status img {
+    inline-size: 4.1rem;
+    block-size: auto;
+  }
+  .hw-phone__island {
+    position: absolute;
+    inset-block-start: 0.55rem;
+    inset-inline-start: 50%;
+    translate: -50% 0;
+    inline-size: 32%;
+    block-size: 1.55rem;
+    border-radius: 999px;
+    background: #000;
+  }
+  .hw-phone__shine {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(115deg, rgba(255, 255, 255, 0.14), transparent 28%);
+    pointer-events: none;
+  }
+  .hw-note {
+    position: absolute;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0.7rem;
+    align-items: start;
+    inline-size: min(300px, 76vw);
+    padding: 0.8rem 0.9rem;
+    border-radius: 1.4rem;
+    background: rgba(246, 246, 246, 0.86);
+    -webkit-backdrop-filter: blur(18px) saturate(1.6);
+    backdrop-filter: blur(18px) saturate(1.6);
+    color: #111;
+    font: 0.78rem/1.35 var(--font-body);
+    box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.6);
+  }
+  .hw-note__icon {
+    inline-size: 2.1rem;
+    block-size: 2.1rem;
+    border-radius: 0.55rem;
+  }
+  .hw-note b {
+    display: block;
+    font-size: 0.82rem;
+  }
+  .hw-note small {
+    color: #666;
+    font-size: 0.7rem;
+  }
+  .hw-note--a {
+    inset-block-start: 16%;
+    inset-inline-start: -22%;
+  }
+  .hw-note--b {
+    inset-block-start: 58%;
+    inset-inline-end: -24%;
+  }
+  html.has-motion .hw-note {
+    opacity: 0;
+    animation: hw-note 9s var(--ease-out) 2s infinite;
+  }
+  html.has-motion .hw-note--b {
+    animation-delay: 5.5s;
+  }
+  @keyframes hw-note {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 1.2rem, 0) scale(0.92);
+    }
+    7%,
+    55% {
+      opacity: 1;
+      transform: none;
+    }
+    65%,
+    100% {
+      opacity: 0;
+      transform: translate3d(0, -0.6rem, 0) scale(0.97);
+    }
+  }
+  @media (max-width: 40rem) {
+    .hw-note--a {
+      inset-inline-start: -6%;
+    }
+    .hw-note--b {
+      inset-inline-end: -6%;
+    }
+  }
+  .hw-phone__caption {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  /* --- Gemeinsame Überschriften ----------------------------------------- */
+  .hw-h2 {
+    font-size: var(--fs-h2);
+    max-width: min(18ch, 100%);
+    margin-block-end: clamp(2rem, 1.5rem + 3vw, 3.5rem);
+  }
+  .hw-head {
+    display: grid;
+    gap: 1rem;
+    margin-block-end: clamp(2rem, 1.5rem + 3vw, 3.5rem);
+  }
+  .hw-head .hw-h2 {
+    margin-block-end: 0;
+  }
+  .hw-head__text {
+    color: var(--text-muted);
+    max-width: min(50ch, 100%);
+  }
+
+  /* --- Weg des Kunden: vier Bilder ------------------------------------ */
+  .hw-journey {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2rem);
+  }
+  .hw-journey__media {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 1.75rem;
+    background: #f5f0e8;
+    box-shadow: 0 30px 60px -25px rgba(0, 0, 0, 0.7);
+  }
+  .hw-journey__media img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 900ms var(--ease-out);
+  }
+  .hw-journey__item:hover .hw-journey__media img {
+    transform: scale(1.04);
+  }
+  .hw-journey__item h3 {
+    margin-block-start: 1.25rem;
+    font-size: clamp(1.3rem, 2vw, 1.6rem);
+  }
+  .hw-journey__item p {
+    margin-block-start: 0.5rem;
+    color: var(--text-muted);
+    font-size: var(--fs-small);
+  }
+  .hw-hint {
+    margin-block-start: 1.75rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  @media (min-width: 40rem) {
+    .hw-journey {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 64rem) {
+    .hw-journey {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .hw-journey__item:nth-child(even) {
+      margin-block-start: 3rem;
+    }
+  }
+
+  /* --- Checkliste als Bento mit Ausschnitten der Beispiel-Website -------- */
+  .hw-check {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 1rem;
+  }
+  .hw-check__item {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    padding: clamp(1.5rem, 2.5vw, 2rem);
+    border-radius: 1.5rem;
+    background: var(--ks-cream);
+    transition: transform 500ms var(--ease-out);
+  }
+  .hw-check__item:hover {
+    transform: translateY(-4px);
+  }
+  .hw-check__item--img {
+    padding: 0;
+    overflow: hidden;
+  }
+  .hw-check__media {
+    position: relative;
+    block-size: 15rem;
+    overflow: hidden;
+    background:
+      radial-gradient(120% 90% at 50% 100%, rgba(181, 128, 63, 0.35), transparent 60%),
+      linear-gradient(180deg, #23272b, #1a1d20);
+  }
+  .hw-check__media img {
+    position: absolute;
+    inset-inline: 12%;
+    inset-block-start: 1.75rem;
+    inline-size: 76%;
+    block-size: auto;
+    border-radius: 1.1rem;
+    box-shadow: 0 25px 50px -15px rgba(0, 0, 0, 0.8);
+    transition: transform 900ms var(--ease-out);
+  }
+  .hw-check__item--img:hover .hw-check__media img {
+    transform: translateY(-1.25rem);
+  }
+  .hw-check__item--img .hw-check__text {
+    padding: 0 clamp(1.5rem, 2.5vw, 2rem) clamp(1.5rem, 2.5vw, 2rem);
+  }
+  .hw-check__badge {
+    display: grid;
+    place-items: center;
+    inline-size: 2.6rem;
+    block-size: 2.6rem;
+    border-radius: 50%;
+    background: rgba(0, 227, 242, 0.14);
+    color: var(--ks-cyan);
+    font-weight: 700;
+  }
+  html.has-motion .hw-check__badge {
+    transform: scale(0.4);
+    opacity: 0;
+    transition:
+      transform 700ms cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--reveal-delay, 0ms) + 300ms),
+      opacity 400ms ease calc(var(--reveal-delay, 0ms) + 300ms);
+  }
+  html.has-motion .hw-check__item.is-in .hw-check__badge {
+    transform: none;
+    opacity: 1;
+  }
+  .hw-check__item h3 {
+    font-size: clamp(1.15rem, 1.6vw, 1.35rem);
+    letter-spacing: -0.02em;
+  }
+  .hw-check__item p {
+    margin-block-start: 0.5rem;
+    color: var(--text-muted);
+    font-size: var(--fs-small);
+  }
+  @media (min-width: 40rem) {
+    .hw-check {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-flow: dense;
+    }
+    .hw-check__item--img {
+      grid-column: span 2;
+    }
+  }
+  @media (min-width: 72rem) {
+    .hw-check {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+
+  /* --- Vorher / Nachher: echte Beispielseiten im Browserfenster ---------- */
+  .hw-ba {
+    --pos: 50%;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    background: #2a2e33;
+    box-shadow: 0 50px 100px -30px rgba(0, 0, 0, 0.8);
+  }
+  .hw-ba__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.75rem 1rem;
+    background: #1f2226;
+  }
+  .hw-ba__bar i {
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+    border-radius: 50%;
+    background: #ff5f57;
+  }
+  .hw-ba__bar i:nth-child(2) {
+    background: #febc2e;
+  }
+  .hw-ba__bar i:nth-child(3) {
+    background: #28c840;
+  }
+  .hw-ba__bar span {
+    flex: 1;
+    max-inline-size: 26rem;
+    margin-inline: auto;
+    padding: 0.3rem 1rem;
+    border-radius: 999px;
+    background: #2f3338;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hw-ba__view {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    user-select: none;
+  }
+  .hw-ba__img {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+  .hw-ba__img--new {
+    clip-path: inset(0 0 0 var(--pos));
+  }
+  .hw-ba__handle {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: var(--pos);
+    inline-size: 3px;
+    translate: -1.5px 0;
+    background: #fff;
+    box-shadow: 0 0 24px rgba(0, 0, 0, 0.5);
+    pointer-events: none;
+  }
+  .hw-ba__handle span {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    translate: -50% -50%;
+    display: grid;
+    place-items: center;
+    inline-size: 3.25rem;
+    block-size: 3.25rem;
+    border-radius: 50%;
+    background: #fff;
+    color: #111;
+    font-weight: 700;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  }
+  html.has-motion .hw-ba__handle span {
+    animation: hw-nudge 2.8s ease-in-out 1.5s 2;
+  }
+  @keyframes hw-nudge {
+    0%,
+    100% {
+      transform: none;
+    }
+    30% {
+      transform: translateX(-12px);
+    }
+    60% {
+      transform: translateX(12px);
+    }
+  }
+  .hw-ba__label {
+    position: absolute;
+    inset: 0;
+  }
+  .hw-ba__range {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+  }
+  .hw-ba:has(.hw-ba__range:focus-visible) {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 4px;
+  }
+  .hw-ba__tag {
+    position: absolute;
+    inset-block-end: 1rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    pointer-events: none;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .hw-ba__tag--old {
+    inset-inline-start: 1rem;
+    background: rgba(0, 0, 0, 0.65);
+    color: #fff;
+  }
+  .hw-ba__tag--new {
+    inset-inline-end: 1rem;
+    background: rgba(255, 255, 255, 0.85);
+    color: #111;
+  }
+  .hw-next {
+    max-inline-size: 44rem;
+    margin: clamp(2rem, 4vw, 3rem) 0 0;
+    font-size: 1.05rem;
+    color: var(--text-muted);
+  }
+  .hw-next a {
+    color: inherit;
+    font-weight: 600;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  .hw-why__lead {
+    max-inline-size: 42rem;
+    margin: 0 0 clamp(2rem, 4vw, 3rem);
+    font-size: var(--fs-lead, 1.15rem);
+    color: var(--text-muted);
+  }
+  .hw-why {
+    display: grid;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .hw-why__visual {
+    position: relative;
+    max-inline-size: 30rem;
+    padding-block-end: 9rem;
+  }
+  .hw-why__front {
+    position: relative;
+    margin: 0;
+    inline-size: 78%;
+    border-radius: 1.75rem;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -30px rgba(29, 27, 22, 0.45);
+  }
+  .hw-why__front img {
+    display: block;
+    inline-size: 100%;
+    block-size: 22rem;
+    object-fit: cover;
+    object-position: top;
+  }
+  .hw-why__tag {
+    display: inline-block;
+    margin-block-end: 0.9rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #1d1b16;
+    font: 600 0.78rem/1.2 var(--font-body);
+  }
+  .hw-why__tag--light {
+    margin-block-end: 1rem;
+    background: rgba(255, 255, 255, 0.12);
+    color: #f5f0e8;
+  }
+  .hw-why__back {
+    position: absolute;
+    inset-inline-end: 0;
+    inset-block-end: 0;
+    inline-size: 80%;
+    padding: 1.4rem;
+    border-radius: 1.75rem;
+    background: #2a2722;
+    color: #f5f0e8;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.6);
+  }
+  .hw-why__result {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    padding: 0.9rem;
+    border-radius: 1.1rem;
+    background: #fff;
+    color: #1d1b16;
+  }
+  .hw-why__result img {
+    flex: none;
+    inline-size: 2.4rem;
+    block-size: 2.4rem;
+    border-radius: 0.6rem;
+  }
+  .hw-why__result b,
+  .hw-why__result span {
+    display: block;
+  }
+  .hw-why__result span {
+    color: #5c574d;
+    font-size: 0.78rem;
+  }
+  .hw-why__result .hw-why__stars {
+    color: #b06d00;
+  }
+  .hw-why__ask {
+    margin: 0.9rem 0 0 auto;
+    max-inline-size: 85%;
+    padding: 0.6rem 0.9rem;
+    border-radius: 1.1rem 1.1rem 0.3rem 1.1rem;
+    background: #2f4a3a;
+    color: #f5f0e8;
+  }
+  .hw-why__answer {
+    margin: 0.6rem 0 0;
+    max-inline-size: 92%;
+    padding: 0.6rem 0.9rem;
+    border-radius: 1.1rem 1.1rem 1.1rem 0.3rem;
+    background: rgba(255, 255, 255, 0.1);
+  }
+  .hw-why__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 1rem;
+  }
+  .hw-why__list li {
+    padding: 1.4rem 1.5rem;
+    border-radius: 1.25rem;
+    background: color-mix(in srgb, currentColor 6%, transparent);
+  }
+  .hw-why__chip {
+    display: inline-block;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background: #2f4a3a;
+    color: #f5f0e8;
+    font: 700 0.72rem/1.2 var(--font-body);
+    letter-spacing: 0.04em;
+  }
+  .hw-why__list h3 {
+    margin-block-start: 0.6rem;
+    font-size: 1.2rem;
+  }
+  .hw-why__list p {
+    margin-block-start: 0.35rem;
+    color: var(--text-muted);
+    font-size: var(--fs-small);
+  }
+  @media (min-width: 60rem) {
+    .hw-why {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    }
+    .hw-why__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .hw-ba__notes {
+    margin: clamp(2rem, 4vw, 3rem) 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 1rem;
+  }
+  .hw-ba__notes li {
+    padding: 1.5rem;
+    border-radius: 1.25rem;
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .hw-ba__notes h3 {
+    font-size: 1.2rem;
+  }
+  .hw-ba__notes p {
+    margin-block-start: 0.4rem;
+    color: var(--text-muted);
+    font-size: var(--fs-small);
+  }
+  @media (min-width: 48rem) {
+    .hw-ba__notes {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 40rem) {
+    .hw-ba__view {
+      aspect-ratio: 4 / 3.4;
+    }
+  }
+
+  /* --- Gewerke-Reiter ---------------------------------------------------- */
+  .hw-tabs__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-block-end: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .hw-tabs__tab {
+    padding: 0.7rem 1.2rem;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: var(--fs-small);
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color 300ms var(--ease-out),
+      color 300ms var(--ease-out),
+      border-color 300ms var(--ease-out);
+  }
+  .hw-tabs__tab:hover {
+    border-color: var(--ks-cyan);
+  }
+  .hw-tabs__tab[aria-selected='true'] {
+    background: var(--ks-cyan);
+    border-color: var(--ks-cyan);
+    color: var(--ks-black);
+  }
+  .hw-tabs__panel {
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 3rem);
+    align-items: center;
+    padding: clamp(1rem, 2vw, 1.25rem);
+    border-radius: 1.75rem;
+    background: var(--ks-paper);
+  }
+  .hw-tabs__panel[hidden] {
+    display: none;
+  }
+  .hw-tabs__photo {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 1.25rem;
+  }
+  .hw-tabs__body {
+    padding: 0.5rem clamp(0.5rem, 2vw, 1.5rem) 1rem;
+  }
+  @media (min-width: 64rem) {
+    .hw-tabs__panel {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    }
+  }
+  .hw-tabs__panel + .hw-tabs__panel {
+    margin-block-start: 1rem;
+  }
+  .is-tabs .hw-tabs__panel + .hw-tabs__panel {
+    margin-block-start: 0;
+  }
+  html.has-motion .is-tabs .hw-tabs__panel:not([hidden]) {
+    animation: hw-panel 600ms var(--ease-out);
+  }
+  @keyframes hw-panel {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 0.75rem, 0);
+    }
+  }
+  .hw-tabs__name {
+    font-size: var(--fs-h3);
+  }
+  .is-tabs .hw-tabs__name {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .hw-tabs__lead {
+    margin-block-start: 0.75rem;
+    font-size: var(--fs-lead);
+    max-width: min(56ch, 100%);
+  }
+  .is-tabs .hw-tabs__lead {
+    margin-block-start: 0;
+  }
+  .hw-tabs__points {
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .hw-tabs__points li {
+    position: relative;
+    padding-inline-start: 1.75rem;
+    color: var(--text-muted);
+  }
+  .hw-tabs__points li::before {
+    content: '✓';
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 0.15em;
+    display: grid;
+    place-items: center;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    border-radius: 50%;
+    background: rgba(0, 227, 242, 0.14);
+    color: var(--ks-cyan);
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+  .hw-tabs__label {
+    margin-block-start: 1.75rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .hw-tabs__chips {
+    margin: 0.6rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .hw-tabs__chips li {
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 0;
+    font-size: 0.85rem;
+  }
+  .hw-tabs__chips li::before {
+    content: '⌕ ';
+    color: var(--ks-cyan);
+  }
+  .hw-tabs__more {
+    margin-block-start: 1.5rem;
+    color: var(--text-muted);
+    font-size: var(--fs-small);
+  }
+  .hw-tabs__more a {
+    color: var(--text);
+  }
+
+  /* --- Herkunft ---------------------------------------------------------- */
+  .hw-story {
+    display: grid;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+  .hw-story__text {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+  .hw-story__text .hw-h2 {
+    margin-block-end: 0;
+  }
+  .hw-story__text p:not(.lead) {
+    color: var(--text-muted);
+    max-width: min(54ch, 100%);
+  }
+  @media (min-width: 64rem) {
+    .hw-story {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* --- Preis und Ablauf -------------------------------------------------- */
+  .hw-price__grid {
+    display: grid;
+    gap: clamp(3rem, 6vw, 6rem);
+  }
+  .hw-price__box {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+    align-content: start;
+  }
+  .hw-price__box .hw-h2 {
+    margin-block-end: 0;
+  }
+  .hw-price__num {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(3.5rem, 9vw, 7rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+    color: var(--ks-cyan);
+  }
+  .hw-price__from {
+    font-size: 0.35em;
+    letter-spacing: 0;
+    color: var(--text);
+  }
+  .hw-price__text {
+    color: var(--text-muted);
+    max-width: min(48ch, 100%);
+  }
+  .hw-price__region {
+    font-size: var(--fs-small);
+    color: var(--text-muted);
+  }
+  .hw-price__region a {
+    color: var(--text);
+  }
+  .hw-steps {
+    margin: 0 0 2rem;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .hw-steps__item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.25rem 1rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: 1.25rem;
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .hw-steps__item::before {
+    content: '✓';
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    inline-size: 2.4rem;
+    block-size: 2.4rem;
+    border-radius: 50%;
+    background: rgba(0, 227, 242, 0.14);
+    color: var(--ks-cyan);
+    font-weight: 700;
+  }
+  .hw-steps__item h3 {
+    font-size: 1.25rem;
+  }
+  .hw-steps__item p {
+    color: var(--text-muted);
+    font-size: var(--fs-small);
+    max-width: min(48ch, 100%);
+  }
+  @media (min-width: 64rem) {
+    .hw-price__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* --- Passende Leistungen ----------------------------------------------- */
+  .hw-rel {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 1rem;
+  }
+  .hw-rel__item {
+    position: relative;
+    display: grid;
+    gap: 0.6rem;
+    align-content: start;
+    padding: clamp(1.5rem, 2.5vw, 2rem);
+    border-radius: 1.5rem;
+    background: var(--ks-cream);
+    transition: transform 500ms var(--ease-out);
+  }
+  .hw-rel__item:hover {
+    transform: translateY(-4px);
+  }
+  .hw-rel__name {
+    color: var(--text);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: var(--fw-bold);
+    font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+    letter-spacing: var(--track-display);
+    line-height: 1.05;
+  }
+  .hw-rel__name::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .hw-rel__name:focus-visible {
+    outline: none;
+  }
+  .hw-rel__item:has(.hw-rel__name:focus-visible) {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+  .hw-rel__item p {
+    color: var(--text-muted);
+    font-size: var(--fs-small);
+  }
+  .hw-rel__go {
+    color: var(--ks-cyan);
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+  .hw-rel__item:hover .hw-rel__go {
+    transform: translateX(7px);
+  }
+  @media (min-width: 56rem) {
+    .hw-rel {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* --- Mobile Anrufleiste ----------------------------------------------- */
+  .hw-bar {
+    position: fixed;
+    z-index: calc(var(--z-modal, 100) - 1);
+    inset-inline: 0;
+    inset-block-end: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom, 0px));
+    background: rgba(11, 12, 14, 0.94);
+    border-block-start: 1px solid var(--line);
+    transform: translateY(110%);
+    transition: transform 450ms var(--ease-out);
+  }
+  .hw-bar.is-on {
+    transform: none;
+  }
+  .hw-bar__btn {
+    display: grid;
+    place-items: center;
+    min-block-size: 3rem;
+    border: 1px solid var(--line-strong);
+    color: var(--text);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .hw-bar__btn--call {
+    background: var(--ks-cyan);
+    border-color: var(--ks-cyan);
+    color: var(--ks-black);
+  }
+  /* Der Lesbarkeits-Schalter rückt über die Leiste. */
+  :global(body:has(.hw-bar.is-on) .a11y) {
+    inset-block-end: calc(5.25rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  @media (min-width: 48rem) {
+    .hw-bar {
+      display: none;
+    }
+    :global(body:has(.hw-bar.is-on) .a11y) {
+      inset-block-end: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .hw-hero__grid {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    }
+  }
+</style>

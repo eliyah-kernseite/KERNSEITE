@@ -7,6 +7,7 @@ import { resolvePhoto } from '../lib/photo';
 import { getService } from '../config/services';
 import { works, type ProjectWork } from '../config/cases';
 import { faqPageJsonLd } from '../lib/jsonld';
+import { industries } from '../config/industries';
 
 /**
  * Regionale Landingpages (Würzburg, Schweinfurt). Aufbau und Gestaltung
@@ -30,6 +31,9 @@ const breadcrumbs = [
 ];
 const related = region.relatedServices.map((key) => getService(key));
 const heroPhoto = region.photo && resolvePhoto(region.photo) ? region.photo : null;
+const regionIndustries = region.industryTeasers
+  ? industries.filter((i) => region.industryTeasers?.[i.slug])
+  : [];
 
 // Referenz aus der Region (Himmelstadt, Landkreis Main-Spessart).
 const reference =
@@ -44,6 +48,7 @@ const reference =
   title={region.seoTitle}
   description={region.metaDescription}
   h1={region.h1}
+  eyebrow={region.eyebrow}
   variant="paper"
   lead={region.lead}
   breadcrumbs={breadcrumbs}
@@ -69,6 +74,52 @@ const reference =
       </ul>
     </div>
   </section>
+
+  {
+    region.deepTitle && region.deepText && (
+      <section class="section section--paper">
+        <div class="content deep">
+          <h2 class="sec" data-split>
+            {region.deepTitle}
+          </h2>
+          <div class="deep__text" data-reveal>
+            {region.deepText.map((t, i) => (
+              <p class={i === 0 ? 'lead' : undefined}>{t}</p>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    region.industriesTitle && regionIndustries.length > 0 && (
+      <section class="section section--cream">
+        <div class="content">
+          <h2 class="sec" data-split>
+            {region.industriesTitle}
+          </h2>
+          <ul class="rel" role="list">
+            {regionIndustries.map((i) => (
+              <li>
+                <div class="rel__link">
+                  <span class="rel__main">
+                    <a class="rel__name" href={i.href}>
+                      {i.title}
+                    </a>
+                    <span class="rel__teaser">{region.industryTeasers?.[i.slug]}</span>
+                  </span>
+                  <span class="rel__go" aria-hidden="true">
+                    →
+                  </span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
 
   <section class="section section--paper">
     <div class="content">
@@ -103,6 +154,47 @@ const reference =
               decoding="async"
             />
           </span>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    region.stepsTitle && region.steps && (
+      <section class="section section--cream">
+        <div class="content">
+          <h2 class="sec" data-split>
+            {region.stepsTitle}
+          </h2>
+          <ul class="focus" role="list" data-reveal-group>
+            {region.steps.map((f) => (
+              <li class="focus__item">
+                <h3 class="focus__title">{f.title}</h3>
+                <p class="focus__text">{f.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    region.costTitle && region.costText && (
+      <section class="section section--paper">
+        <div class="content deep">
+          <h2 class="sec" data-split>
+            {region.costTitle}
+          </h2>
+          <div class="deep__text" data-reveal>
+            <p class="lead">{region.costText}</p>
+            <a class="link-arrow" href="/leistungen/websites/">
+              Mehr zu unseren Websites{' '}
+              <span class="arrow" aria-hidden="true">
+                →
+              </span>
+            </a>
+          </div>
         </div>
       </section>
     )
@@ -322,6 +414,23 @@ const reference =
   @media (min-width: 44rem) {
     .focus {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .deep__text {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+    max-width: min(64ch, 100%);
+  }
+  .deep__text p:not(.lead) {
+    color: var(--text-muted);
+  }
+  @media (min-width: 64rem) {
+    .deep {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: clamp(3rem, 5vw, 5rem);
+      align-items: start;
     }
   }
   .area__text {
